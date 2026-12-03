@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Miel &amp; Bloom — Личная панель Софи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --soft: #F3ECE3;
+      --card: #FFFFFF;
+      --text: #362A26;
+      --muted: #7A6B65;
+      --rose: #BA6B72;
+      --rose-soft: #F7E5E7;
+      --sage: #5F7A67;
+      --sage-soft: #E5EDE7;
+      --border: #E8DDD2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1, h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    h1 { font-size: 2.2rem; margin-bottom: 6px; }
+    h2 { font-size: 1.6rem; margin-bottom: 14px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(54, 42, 38, 0.05);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #FFF;
+      color: var(--text);
+    }
+    .field { margin-bottom: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--text); color: #FFF; }
+    .btn-primary:hover { background: var(--rose); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-save-alert { background: var(--rose); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+    .btn-soft { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--rose-soft); color: var(--rose); padding: 7px 12px; font-size: 12px; }
+    .status-box {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      margin-top: 14px;
+      display: none;
+    }
+    .status-ok { display: block; background: var(--sage-soft); color: var(--sage); }
+    .status-err { display: block; background: var(--rose-soft); color: var(--rose); }
+    .status-wait { display: block; background: var(--soft); color: var(--text); }
+
+    .preview-box {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .preview-box img {
+      max-height: 220px;
+      margin: 10px auto 0;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    /* Выбор 1 штука или несколько штук */
+    .stock-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stock-mode-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      margin: 0;
+    }
+    .stock-mode-card input { width: auto; accent-color: var(--rose); }
+    .stock-mode-card.active {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    .occasions-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+    .occ-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0;
+    }
+    .occ-chip input { width: auto; }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-thumb {
+      width: 64px;
+      height: 76px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--soft);
+    }
+    .item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-price { width: 88px; padding: 7px 8px; font-size: 13px; }
+    .stock-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      padding: 2px 4px;
+      gap: 2px;
+    }
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #FFF;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .step-btn:hover { background: var(--rose-soft); }
+    .step-input {
+      width: 42px;
+      padding: 3px 2px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .stock-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .in-stock { background: var(--sage-soft); color: var(--sage); }
+    .out-stock { background: var(--soft); color: var(--muted); }
+    .toggle-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .stock-mode-grid { grid-template-columns: 1fr; }
+      .item-row { grid-template-columns: 56px 1fr; }
+      .item-controls { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>Miel &amp; Bloom · Личная админка</h1>
+        <span class="hint">Добавление новинок и учет остатков (1 шт. или наборы) без сервера</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="index.html" class="btn btn-soft">← Вернуться на сайт</a>
+        <button id="logoutBtn" class="btn btn-soft" type="button" style="display:none;">Выйти (сбросить ключ)</button>
+      </div>
+    </div>
+
+    <div class="card" id="authCard">
+      <h2>Подключение к вашему GitHub</h2>
+      <p class="hint" style="margin-bottom:16px;">
+        Данные сохранятся <strong>только в браузере этого устройства</strong> — никто другой зайти и изменить каталог не сможет.
+      </p>
+      <div class="grid-3">
+        <div class="field">
+          <label>Ник на GitHub</label>
+          <input type="text" id="ghOwner" value="soniiaaii" placeholder="soniiaaii" />
+        </div>
+        <div class="field">
+          <label>Название репозитория</label>
+          <input type="text" id="ghRepo" value="miel-and-bloom" />
+        </div>
+        <div class="field">
+          <label>Ветка (обычно main)</label>
+          <input type="text" id="ghBranch" value="main" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Секретный токен GitHub (Fine-grained PAT с правом Contents: Read &amp; Write)</label>
+        <input type="password" id="ghToken" placeholder="github_pat_..." />
+      </div>
+      <button class="btn btn-primary" id="connectBtn" type="button">Подключиться и загрузить каталог</button>
+      <div id="authStatus" class="status-box"></div>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="card">
+        <h2>Добавить новую работу мамы</h2>
+        <div class="field">
+          <label>1. Выберите фото с телефона или компьютера</label>
+          <div class="preview-box" onclick="document.getElementById('newPhotoInput').click()">
+            <span id="photoLabelText">Нажмите, чтобы выбрать фото (автоматически сожмется для быстрой загрузки)</span>
+            <input type="file" id="newPhotoInput" accept="image/*" style="display:none;" />
+            <img id="photoPreview" style="display:none;" alt="Превью" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Название композиции или набора</label>
+            <input type="text" id="newTitle" placeholder="Например: Новогодний набор со снеговиком" />
+          </div>
+          <div class="field">
+            <label>Цена (₽ — уже с упаковкой и открыткой)</label>
+            <input type="number" id="newPrice" placeholder="350" min="50" />
+          </div>
+        </div>
+
+        <!-- Выбор: 1 штука (уникальный букет) или несколько (наборы/фигурки) -->
+        <div class="field">
+          <label>Количество в наличии</label>
+          <div class="stock-mode-grid">
+            <label class="stock-mode-card active" id="modeSingleLabel">
+              <input type="radio" name="stockMode" value="single" checked />
+              <span>Уникальная композиция / букет (1 шт.)</span>
+            </label>
+            <label class="stock-mode-card" id="modeMultiLabel">
+              <input type="radio" name="stockMode" value="multi" />
+              <span>Наборы / фигурки (несколько шт.)</span>
+            </label>
+          </div>
+          <div id="multiQtyWrap" style="display:none; margin-top:10px; max-width:220px;">
+            <label>Сколько штук сейчас в наличии?</label>
+            <input type="number" id="newStockQty" value="4" min="1" max="999" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label>Категория</label>
+            <select id="newCategory">
+              <option value="cashpot" data-label="В кашпо и декоре">В кашпо и декоре</option>
+              <option value="boxes" data-label="Шляпные коробки">Шляпные коробки и корзины</option>
+              <option value="stabilized" data-label="Стабилизированные">Стабилизированные цветы</option>
+              <option value="gifts" data-label="Наборы и праздники">Наборы и праздники</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Размер (XXS – XL)</label>
+            <select id="newSize">
+              <option value="XXS">XXS · 8–12 см (комплимент)</option>
+              <option value="XS">XS · 14–18 см (на стол)</option>
+              <option value="S" selected>S · 19–23 см (уютный)</option>
+              <option value="M">M · 24–30 см (классика)</option>
+              <option value="L">L · 31–38 см (пышный)</option>
+              <option value="XL">XL · от 40 см (гранд)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Состав / материалы</label>
+            <input type="text" id="newMaterial" placeholder="Мыльные цветы, гипсовое кашпо" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Кому подойдет (для подборщика)</label>
+          <div class="occasions-wrap" id="newOccasions">
+            <label class="occ-chip"><input type="checkbox" value="friend" checked /> Подруге/Сестре</label>
+            <label class="occ-chip"><input type="checkbox" value="mom" checked /> Маме</label>
+            <label class="occ-chip"><input type="checkbox" value="love" /> Девушке</label>
+            <label class="occ-chip"><input type="checkbox" value="teacher" /> Учителю/Коллеге</label>
+            <label class="occ-chip"><input type="checkbox" value="holiday" /> На праздник</label>
+            <label class="occ-chip"><input type="checkbox" value="home" /> В интерьер</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Короткое теплое описание</label>
+          <textarea id="newDesc" rows="2" placeholder="Ароматная композиция, собранная с душой..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="occ-chip" style="width:fit-content;">
+            <input type="checkbox" id="newIsNew" checked /> Отметить бейджем «Новинка»
+          </label>
+        </div>
+
+        <button class="btn btn-primary" id="publishNewBtn" type="button">Опубликовать на сайт</button>
+        <div id="publishStatus" class="status-box"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin-bottom:2px;">Текущие товары и остатки (<span id="itemsCount">0</span>)</h2>
+            <p class="hint">Убавляйте остаток (купили 1 из наборов — минус, стало 0 — скрыт, или удалите совсем) и жмите «Сохранить изменения»</p>
+          </div>
+          <button class="btn btn-primary" id="saveAllChangesBtn" type="button">Сохранить изменения</button>
+        </div>
+        <div id="manageStatus" class="status-box" style="margin-bottom:14px;"></div>
+        <div id="itemsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mb_gh_creds";
+      let creds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      let currentCatalog = [];
+      let catalogHeaderPart = "";
+      let compressedImageBase64 = "";
+      let hasUnsavedChanges = false;
+      const tempPreviews = {};
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\n/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function setStatus(id, type, text) {
+        const el = document.getElementById(id);
+        el.className = "status-box " + (type ? "status-" + type : "");
+        el.textContent = text;
+        if (!type) el.style.display = "none";
+      }
+
+      function markDirty() {
+        hasUnsavedChanges = true;
+        const btn = document.getElementById("saveAllChangesBtn");
+        btn.classList.add("btn-save-alert");
+        btn.textContent = "Сохранить изменения ●";
+        setStatus("manageStatus", "wait", "Есть несохраненные изменения — нажмите «Сохранить изменения», чтобы обновить сайт.");
+      }
+
+      function clearDirty() {
+        hasUnsavedChanges = false;
+        const btn = document.getElementById("saveAllChangesBtn");
+        btn.classList.remove("btn-save-alert");
+        btn.textContent = "Сохранить изменения";
+      }
+
+      function slugifyRu(text) {
+        const map = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+        return String(text || "buket").toLowerCase().split("").map(c => map[c] !== undefined ? map[c] : c).join("")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "buket";
+      }
+
+      async function ghRequest(path, method = "GET", body = null) {
+        const url = `https://api.github.com/repos/${creds.owner}/${creds.repo}/contents/${path}` + (method === "GET" ? `?ref=${creds.branch}&t=${Date.now()}` : "");
+        const opts = {
+          method,
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${creds.token}`,
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(url, opts);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || `Ошибка GitHub (${res.status})`);
+        return data;
+      }
+
+      function normalizeItemStock(item) {
+        const stock = typeof item.stock === "number" && !Number.isNaN(item.stock)
+          ? Math.max(0, Math.floor(item.stock))
+          : (item.inStock ? 1 : 0);
+        return { ...item, stock, inStock: stock > 0 };
+      }
+
+      async function loadCatalogFromGitHub() {
+        const file = await ghRequest("catalog.js", "GET");
+        const decoded = base64ToUtf8(file.content);
+        const marker = "window.CATALOG_ITEMS =";
+        const idx = decoded.indexOf(marker);
+        if (idx === -1) throw new Error("Не найден блок window.CATALOG_ITEMS в catalog.js");
+
+        catalogHeaderPart = decoded.slice(0, idx);
+        const sandboxWindow = {};
+        new Function("window", decoded)(sandboxWindow);
+        const raw = Array.isArray(sandboxWindow.CATALOG_ITEMS) ? sandboxWindow.CATALOG_ITEMS : [];
+        currentCatalog = raw.map(normalizeItemStock);
+        clearDirty();
+        renderItemsList();
+      }
+
+      async function commitCatalog(commitMessage) {
+        const fresh = await ghRequest("catalog.js", "GET");
+        const cleanCatalog = currentCatalog.map(normalizeItemStock);
+        const newContent = catalogHeaderPart + "window.CATALOG_ITEMS = " + JSON.stringify(cleanCatalog, null, 2) + ";\n";
+        await ghRequest("catalog.js", "PUT", {
+          message: commitMessage,
+          content: utf8ToBase64(newContent),
+          sha: fresh.sha,
+          branch: creds.branch
+        });
+      }
+
+      function renderItemsList() {
+        document.getElementById("itemsCount").textContent = currentCatalog.length;
+        const list = document.getElementById("itemsList");
+        list.innerHTML = currentCatalog.map((item, idx) => {
+          const thumbSrc = tempPreviews[item.id] || item.image;
+          const badgeClass = item.stock > 0 ? "in-stock" : "out-stock";
+          const badgeText = item.stock === 0 ? "Закончился (0)" : (item.stock === 1 ? "1 шт. (уник.)" : `${item.stock} шт.`);
+          return `
+            <div class="item-row">
+              <img class="item-thumb" src="${thumbSrc}" alt="" onerror="this.style.opacity='0.3'" />
+              <div>
+                <strong>${item.title}</strong>
+                <div class="hint">${item.categoryLabel} · Размер ${item.size} · <span class="stock-badge ${badgeClass}">${badgeText}</span></div>
+              </div>
+              <div class="item-controls">
+                <input class="mini-price" type="number" value="${item.price}" data-edit-price="${idx}" title="Цена в ₽" />
+                <div class="stock-stepper" title="Остаток в наличии (шт.)">
+                  <button type="button" class="step-btn" data-step-minus="${idx}">−</button>
+                  <input class="step-input" type="number" min="0" value="${item.stock}" data-edit-stock="${idx}" />
+                  <button type="button" class="step-btn" data-step-plus="${idx}">+</button>
+                </div>
+                <button type="button" class="toggle-pill ${item.isNew ? 'in-stock' : 'out-stock'}" data-toggle-new="${idx}">
+                  ${item.isNew ? 'Новинка' : 'Обычный'}
+                </button>
+                <button type="button" class="btn btn-danger" data-delete="${idx}">Удалить</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Переключатель 1 шт. / несколько шт. в форме добавления
+      document.querySelectorAll('input[name="stockMode"]').forEach(radio => {
+        radio.addEventListener("change", e => {
+          const isMulti = e.target.value === "multi";
+          document.getElementById("modeSingleLabel").classList.toggle("active", !isMulti);
+          document.getElementById("modeMultiLabel").classList.toggle("active", isMulti);
+          document.getElementById("multiQtyWrap").style.display = isMulti ? "block" : "none";
+        });
+      });
+
+      // Сжатие фото перед загрузкой
+      document.getElementById("newPhotoInput").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1200;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+            compressedImageBase64 = dataUrl.split(",")[1];
+            const prev = document.getElementById("photoPreview");
+            prev.src = dataUrl;
+            prev.style.display = "block";
+            document.getElementById("photoLabelText").textContent = "Фото готово и сжато ✓ (нажмите, чтобы заменить)";
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("connectBtn").addEventListener("click", async () => {
+        const owner = document.getElementById("ghOwner").value.trim();
+        const repo = document.getElementById("ghRepo").value.trim();
+        const branch = document.getElementById("ghBranch").value.trim() || "main";
+        const token = document.getElementById("ghToken").value.trim();
+        if (!owner || !repo || !token) {
+          setStatus("authStatus", "err", "Заполните ник, репозиторий и токен.");
+          return;
+        }
+        creds = { owner, repo, branch, token };
+        setStatus("authStatus", "wait", "Проверяем доступ к GitHub...");
+        try {
+          await loadCatalogFromGitHub();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(creds));
+          document.getElementById("authCard").style.display = "none";
+          document.getElementById("adminPanel").style.display = "block";
+          document.getElementById("logoutBtn").style.display = "inline-flex";
+        } catch (err) {
+          setStatus("authStatus", "err", "Не удалось подключиться: " + err.message);
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      document.getElementById("publishNewBtn").addEventListener("click", async () => {
+        const title = document.getElementById("newTitle").value.trim();
+        const price = Number(document.getElementById("newPrice").value);
+        const catEl = document.getElementById("newCategory");
+        const category = catEl.value;
+        const categoryLabel = catEl.options[catEl.selectedIndex].dataset.label;
+        const size = document.getElementById("newSize").value;
+        const material = document.getElementById("newMaterial").value.trim() || "Ручная работа Miel & Bloom";
+        const description = document.getElementById("newDesc").value.trim() || "Авторская композиция ручной работы.";
+        const isNew = document.getElementById("newIsNew").checked;
+        const occasion = Array.from(document.querySelectorAll("#newOccasions input:checked")).map(i => i.value);
+
+        const stockMode = document.querySelector('input[name="stockMode"]:checked').value;
+        const stock = stockMode === "multi"
+          ? Math.max(1, Math.floor(Number(document.getElementById("newStockQty").value) || 1))
+          : 1;
+
+        if (!compressedImageBase64) return setStatus("publishStatus", "err", "Сначала выберите фотографию.");
+        if (!title || !price) return setStatus("publishStatus", "err", "Укажите название и цену.");
+
+        const btn = document.getElementById("publishNewBtn");
+        btn.disabled = true;
+
+        try {
+          const filename = `images/${slugifyRu(title)}-${Date.now().toString().slice(-5)}.jpg`;
+          setStatus("publishStatus", "wait", "1/2 Загружаем фото на GitHub...");
+          await ghRequest(filename, "PUT", {
+            message: `Add photo ${filename}`,
+            content: compressedImageBase64,
+            branch: creds.branch
+          });
+
+          const newId = Date.now();
+          tempPreviews[newId] = document.getElementById("photoPreview").src;
+
+          const newItem = {
+            id: newId,
+            title,
+            price,
+            size,
+            category,
+            categoryLabel,
+            stock,
+            inStock: stock > 0,
+            isNew,
+            occasion,
+            material,
+            description,
+            image: filename
+          };
+
+          currentCatalog.unshift(newItem);
+          setStatus("publishStatus", "wait", "2/2 Обновляем каталог...");
+          await commitCatalog(`Add item: ${title} (${stock} pcs)`);
+
+          clearDirty();
+          renderItemsList();
+          document.getElementById("newTitle").value = "";
+          document.getElementById("newPrice").value = "";
+          document.getElementById("newDesc").value = "";
+          document.getElementById("photoPreview").style.display = "none";
+          document.getElementById("photoLabelText").textContent = "Нажмите, чтобы выбрать фото";
+          compressedImageBase64 = "";
+
+          setStatus("publishStatus", "ok", `Готово! Работа добавлена (${stock} шт.). Через 30–60 секунд появится на основном сайте ✨`);
+        } catch (err) {
+          setStatus("publishStatus", "err", "Ошибка публикации: " + err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("itemsList").addEventListener("input", e => {
+        if (e.target.dataset.editPrice !== undefined) {
+          currentCatalog[Number(e.target.dataset.editPrice)].price = Number(e.target.value) || 0;
+          markDirty();
+        } else if (e.target.dataset.editStock !== undefined) {
+          const idx = Number(e.target.dataset.editStock);
+          const val = Math.max(0, Math.floor(Number(e.target.value) || 0));
+          currentCatalog[idx].stock = val;
+          currentCatalog[idx].inStock = val > 0;
+          markDirty();
+        }
+      });
+
+      document.getElementById("itemsList").addEventListener("click", e => {
+        const mIdx = e.target.dataset.stepMinus;
+        const pIdx = e.target.dataset.stepPlus;
+        const nIdx = e.target.dataset.toggleNew;
+        const dIdx = e.target.dataset.delete;
+
+        if (mIdx !== undefined) {
+          const idx = Number(mIdx);
+          const next = Math.max(0, currentCatalog[idx].stock - 1);
+          currentCatalog[idx].stock = next;
+          currentCatalog[idx].inStock = next > 0;
+          renderItemsList();
+          markDirty();
+        } else if (pIdx !== undefined) {
+          const idx = Number(pIdx);
+          const next = currentCatalog[idx].stock + 1;
+          currentCatalog[idx].stock = next;
+          currentCatalog[idx].inStock = next > 0;
+          renderItemsList();
+          markDirty();
+        } else if (nIdx !== undefined) {
+          const idx = Number(nIdx);
+          currentCatalog[idx].isNew = !currentCatalog[idx].isNew;
+          renderItemsList();
+          markDirty();
+        } else if (dIdx !== undefined) {
+          const idx = Number(dIdx);
+          if (confirm(`Удалить «${currentCatalog[idx].title}» с сайта?`)) {
+            currentCatalog.splice(idx, 1);
+            renderItemsList();
+            markDirty();
+          }
+        }
+      });
+
+      document.getElementById("saveAllChangesBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("saveAllChangesBtn");
+        btn.disabled = true;
+        setStatus("manageStatus", "wait", "Сохраняем изменения на сайт...");
+        try {
+          await commitCatalog("Update catalog stock and prices from admin panel");
+          clearDirty();
+          setStatus("manageStatus", "ok", "Все остатки и цены сохранены! Сайт обновится в течение минуты ✨");
+        } catch (err) {
+          setStatus("manageStatus", "err", "Ошибка сохранения: " + err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      if (creds && creds.token) {
+        document.getElementById("ghOwner").value = creds.owner;
+        document.getElementById("ghRepo").value = creds.repo;
+        document.getElementById("ghBranch").value = creds.branch;
+        document.getElementById("ghToken").value = creds.token;
+        document.getElementById("connectBtn").click();
+      }
+    })();
+  </script>
+</body>
+</html>
