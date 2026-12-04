@@ -49,6 +49,27 @@ window.SIZE_GUIDE = {
  */
 window.CATALOG_ITEMS = [
   {
+    "id": 1796405124784,
+    "title": "Тест2",
+    "price": 1600,
+    "size": "M",
+    "category": "stabilized",
+    "categoryLabel": "Стабилизированные",
+    "stock": 1,
+    "inStock": true,
+    "isNew": true,
+    "occasion": [
+      "friend",
+      "mom",
+      "love",
+      "holiday",
+      "home"
+    ],
+    "material": "Стабилизированные цветы",
+    "description": "Ароматная композиция,собранная с душой..",
+    "image": "images/test2-1796405121060.jpg"
+  },
+  {
     "id": 101,
     "title": "Золотая коробка с оленем и заснеженной елью",
     "price": 2000,
