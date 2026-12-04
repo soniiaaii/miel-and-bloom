@@ -303,7 +303,7 @@ window.CATALOG_ITEMS = [
     "size": "XXS",
     "category": "gifts",
     "categoryLabel": "Наборы и праздники",
-    "stock": 4,
+    "stock": 3,
     "inStock": true,
     "isNew": true,
     "occasion": [
