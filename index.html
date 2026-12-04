@@ -19,41 +19,43 @@
   <!-- Контроль 5-минутной стартовой анимации + защита от прыжка шрифтов -->
   <script>
     (function () {
+      var FIVE_MIN = 5 * 60 * 1000;
+      var ONE_DAY = 24 * 60 * 60 * 1000;
+      var elapsed = 0;
+
       try {
-        var FIVE_MIN = 5 * 60 * 1000;
-        var ONE_DAY = 24 * 60 * 60 * 1000;
         var now = Date.now();
         var started = Number(localStorage.getItem("mb_intro_started_at") || 0);
         if (!started || (now - started > ONE_DAY)) {
           started = now;
           localStorage.setItem("mb_intro_started_at", String(started));
         }
-        var elapsed = now - started;
-        if (elapsed >= FIVE_MIN) {
-          document.documentElement.classList.add("calm-mode");
-        } else {
-          document.documentElement.classList.add("intro-active", "intro-pending");
-          // Страховка: если интернет совсем медленный, через 1.2 сек все равно показываем страницу
-          setTimeout(function () {
-            var root = document.documentElement;
-            if (root.classList.contains("intro-pending")) {
-              root.classList.remove("intro-pending");
-              root.classList.add("intro-play");
-            }
-          }, 1200);
-
-          setTimeout(function () {
-            var root = document.documentElement;
-            root.classList.remove("intro-active", "intro-pending", "intro-play");
-            root.classList.add("calm-mode");
-            document.querySelectorAll(".reveal-block, .card-reveal").forEach(function (el) {
-              el.classList.add("is-visible");
-              el.classList.remove("card-reveal");
-            });
-          }, FIVE_MIN - elapsed);
-        }
+        elapsed = now - started;
       } catch (e) {
+        elapsed = 0;
+      }
+
+      if (elapsed >= FIVE_MIN) {
         document.documentElement.classList.add("calm-mode");
+      } else {
+        document.documentElement.classList.add("intro-active", "intro-pending");
+        setTimeout(function () {
+          var root = document.documentElement;
+          if (root.classList.contains("intro-pending")) {
+            root.classList.remove("intro-pending");
+            root.classList.add("intro-play");
+          }
+        }, 1000);
+
+        setTimeout(function () {
+          var root = document.documentElement;
+          root.classList.remove("intro-active", "intro-pending", "intro-play");
+          root.classList.add("calm-mode");
+          document.querySelectorAll(".reveal-block, .card-reveal").forEach(function (el) {
+            el.classList.add("is-visible");
+            el.classList.remove("card-reveal");
+          });
+        }, FIVE_MIN - elapsed);
       }
     })();
   </script>
@@ -158,30 +160,30 @@
 
     section, #contact-master { scroll-margin-top: 86px; }
 
-    /* ---- Мягкие Pinterest-анимации при первом визите (запускаются ПОСЛЕ загрузки шрифтов!) ---- */
+    /* ---- Мягкие Pinterest-анимации при первом визите (до 5 минут) ---- */
     @keyframes silkUp {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0; transform: translateY(30px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes archUnveil {
-      from { opacity: 0; transform: scale(0.94) translateY(22px); filter: blur(5px); }
+      from { opacity: 0; transform: scale(0.92) translateY(28px); filter: blur(6px); }
       to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
     }
     @keyframes floatCardIn {
-      from { opacity: 0; transform: translate(-14px, 12px); }
+      from { opacity: 0; transform: translate(-20px, 16px); }
       to   { opacity: 1; transform: translate(0, 0); }
     }
     @keyframes floatBreath {
       0%, 100% { opacity: 1; transform: translateY(0px); }
-      50%      { opacity: 1; transform: translateY(-5px); }
+      50%      { opacity: 1; transform: translateY(-6px); }
     }
     @keyframes stampSettle {
-      from { opacity: 0; transform: scale(0.8) rotate(-8deg); }
+      from { opacity: 0; transform: scale(0.72) rotate(-14deg); }
       to   { opacity: 1; transform: scale(1) rotate(10deg); }
     }
     @keyframes stampBreath {
       0%, 100% { opacity: 1; transform: rotate(10deg) translateY(0px); }
-      50%      { opacity: 1; transform: rotate(12deg) translateY(-3px); }
+      50%      { opacity: 1; transform: rotate(13deg) translateY(-4px); }
     }
 
     html.intro-active.intro-pending .hero-anim,
@@ -193,35 +195,35 @@
 
     html.intro-active.intro-play .hero-anim {
       opacity: 0;
-      animation: silkUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: silkUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    html.intro-active.intro-play .hero-anim-1 { animation-delay: 0.04s; }
-    html.intro-active.intro-play .hero-anim-2 { animation-delay: 0.14s; }
-    html.intro-active.intro-play .hero-anim-3 { animation-delay: 0.25s; }
-    html.intro-active.intro-play .hero-anim-4 { animation-delay: 0.36s; }
-    html.intro-active.intro-play .hero-anim-5 { animation-delay: 0.46s; }
+    html.intro-active.intro-play .hero-anim-1 { animation-delay: 0.05s; }
+    html.intro-active.intro-play .hero-anim-2 { animation-delay: 0.16s; }
+    html.intro-active.intro-play .hero-anim-3 { animation-delay: 0.28s; }
+    html.intro-active.intro-play .hero-anim-4 { animation-delay: 0.40s; }
+    html.intro-active.intro-play .hero-anim-5 { animation-delay: 0.52s; }
 
     html.intro-active.intro-play .hero-visual {
       opacity: 0;
-      animation: archUnveil 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+      animation: archUnveil 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
     }
     html.intro-active.intro-play .hero-float-card {
       opacity: 0;
       animation:
-        floatCardIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards,
-        floatBreath 5.5s ease-in-out 1.35s infinite;
+        floatCardIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards,
+        floatBreath 5s ease-in-out 1.48s infinite;
     }
     html.intro-active.intro-play .stamp-circle {
       opacity: 0;
       animation:
-        stampSettle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards,
-        stampBreath 7s ease-in-out 1.45s infinite;
+        stampSettle 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.68s forwards,
+        stampBreath 6.5s ease-in-out 1.58s infinite;
     }
 
     html.intro-active .reveal-block {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
     }
     html.intro-active .reveal-block.is-visible {
       opacity: 1;
@@ -230,25 +232,15 @@
 
     html.intro-active .product-card.card-reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(28px);
       transition:
-        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 0.28s ease;
     }
     html.intro-active .product-card.card-reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-anim, .hero-visual, .hero-float-card, .stamp-circle, .reveal-block, .product-card {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-      }
     }
 
     .container {
