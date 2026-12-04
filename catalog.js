@@ -49,25 +49,6 @@ window.SIZE_GUIDE = {
  */
 window.CATALOG_ITEMS = [
   {
-    "id": 1796403297161,
-    "title": "тест1",
-    "price": 350,
-    "size": "S",
-    "category": "cashpot",
-    "categoryLabel": "В кашпо и декоре",
-    "stock": 2,
-    "inStock": true,
-    "isNew": true,
-    "occasion": [
-      "friend",
-      "mom",
-      "love"
-    ],
-    "material": "Мыльные цветы, кашпо",
-    "description": "тест1",
-    "image": "images/test1-1796403294881.jpg"
-  },
-  {
     "id": 101,
     "title": "Золотая коробка с оленем и заснеженной елью",
     "price": 2000,
