@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Miel &amp; Bloom — Мастерская Маргариты | Мыльные и стабилизированные букеты (Стерлитамак и Россия)</title>
-  <meta name="description" content="Авторские мыльные букеты, стабилизированные цветы и интерьерные композиции в кашпо. Самовывоз в Стерлитамаке (р-н Сода) и бережная доставка по всей России (СДЭК, Яндекс Доставка). Упаковка и открытка уже в цене." />
+  <meta name="description" content="Авторские мыльные букеты, стабилизированные цветы и интерьерные композиции в кашпо. Самовывоз в Стерлитамаке (р-н Сода) и бережная доставка по всей России (СДЭК, Яндекс Доставка). Фирменная упаковка и открытка уже в цене." />
   <meta name="keywords" content="мыльные букеты Стерлитамак, купить мыльный букет с доставкой по России, стабилизированные цветы, подарки ручной работы в кашпо, уход за мыльным букетом, Miel and Bloom" />
+
+  <!-- Фирменная иконка вкладки браузера с вензелем MM -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23F7E4E7'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='27' fill='none' stroke='%236A826B' stroke-width='1.5'/%3E%3Cpath d='M16 40V22L25 36L34 22V40 M28 44V26L37 40L46 26V44' fill='none' stroke='%23362A26' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='3.5' fill='%23D98E96'/%3E%3C/svg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Miel &amp; Bloom — Цветы, которые остаются с вами" />
-  <meta property="og:description" content="Мыльные и стабилизированные композиции ручной работы. В наличии от 350 ₽, подарочная упаковка и открытка уже включены. Доставка по Стерлитамаку и всей России." />
+  <meta property="og:description" content="Мыльные и стабилизированные композиции ручной работы. В наличии от 350 ₽, подарочная упаковка, стикер и открытка уже включены. Доставка по Стерлитамаку и всей России." />
   <meta property="og:locale" content="ru_RU" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Контроль 5-минутной стартовой анимации + защита от прыжка шрифтов -->
   <script>
     (function () {
       var FIVE_MIN = 5 * 60 * 1000;
@@ -67,7 +69,7 @@
       {
         "@type": "LocalBusiness",
         "name": "Miel & Bloom — Мастерская Маргариты",
-        "description": "Авторские мыльные букеты, стабилизированные цветы и подарочные композиции ручной работы в кашпо. В наличии от 350 до 2000 рублей. Упаковка и открытка включены в стоимость. Самовывоз в Стерлитамаке и отправка по всей России.",
+        "description": "Авторские мыльные букеты, стабилизированные цветы и подарочные композиции ручной работы в кашпо в успокаивающей пастельной эстетике. В наличии от 350 до 2000 рублей. Упаковка, стикер и открытка включены в стоимость. Самовывоз в Стерлитамаке и отправка по всей России.",
         "priceRange": "350–2000 RUB",
         "address": {
           "@type": "PostalAddress",
@@ -128,19 +130,20 @@
       --bg-card: #FFFFFF;
       --text: #362A26;
       --text-muted: #7A6B65;
-      --rose: #D98C92;
-      --rose-dark: #BA6B72;
-      --rose-soft: #F7E5E7;
-      --sage: #5F7A67;
-      --sage-soft: #E5EDE7;
+      --rose: #D98E96;
+      --rose-dark: #B96B74;
+      --rose-soft: #F7E4E7;
+      --sage: #6A826B;
+      --sage-soft: #E3EBE3;
       --gold: #C69C5D;
-      --border: #E8DDD2;
+      --border: #E6DBD0;
       --shadow-soft: 0 14px 36px rgba(54, 42, 38, 0.06);
       --shadow-hover: 0 18px 42px rgba(54, 42, 38, 0.11);
       --radius-lg: 22px;
       --radius-pill: 999px;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -289,7 +292,7 @@
     .btn-primary:hover {
       background: var(--rose-dark);
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(186, 107, 114, 0.28);
+      box-shadow: 0 10px 24px rgba(185, 107, 116, 0.28);
     }
     .btn-primary:disabled {
       background: #CFC5BC;
@@ -300,7 +303,7 @@
     .btn-primary.is-in-cart-max:disabled {
       background: var(--sage-soft);
       color: var(--sage);
-      border: 1px solid rgba(95, 122, 103, 0.3);
+      border: 1px solid rgba(106, 130, 107, 0.3);
       cursor: default;
     }
     .btn-secondary {
@@ -338,7 +341,7 @@
       gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand-logo { width: 42px; height: 42px; flex-shrink: 0; }
+    .brand-logo { width: 46px; height: 46px; flex-shrink: 0; }
     .brand-text strong {
       display: block;
       font-family: var(--font-serif);
@@ -610,7 +613,7 @@
       background: rgba(251, 248, 243, 0.92);
       backdrop-filter: blur(8px);
       color: var(--sage);
-      border: 1px solid rgba(95, 122, 103, 0.25);
+      border: 1px solid rgba(106, 130, 107, 0.25);
       padding: 5px 11px;
       border-radius: var(--radius-pill);
       font-size: 11px;
@@ -618,7 +621,7 @@
     }
     .pill-status.sold { color: var(--text-muted); border-color: var(--border); }
     .pill-new {
-      background: rgba(217, 140, 146, 0.94);
+      background: rgba(217, 142, 150, 0.94);
       color: #FFF;
       padding: 5px 10px;
       border-radius: var(--radius-pill);
@@ -705,12 +708,12 @@
     }
     .btn-add:hover { background: var(--rose-dark); }
     .btn-add.added { background: var(--sage); }
-    .btn-add.added:hover { background: #4d6454; }
+    .btn-add.added:hover { background: #566b57; }
     .btn-add.added-max,
     .btn-add.added-max:hover {
       background: var(--sage-soft);
       color: var(--sage);
-      border: 1px solid rgba(95, 122, 103, 0.3);
+      border: 1px solid rgba(106, 130, 107, 0.3);
       cursor: default;
     }
     .btn-add.disabled-btn,
@@ -729,7 +732,7 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      background: linear-gradient(145deg, #F6EFE6 0%, #F5E6E7 100%);
+      background: linear-gradient(145deg, #F6EFE6 0%, #F7E4E7 100%);
       color: var(--text-muted);
     }
     .img-fallback span {
@@ -809,12 +812,12 @@
       font-weight: 600;
     }
     tr:last-child td { border-bottom: none; }
-    .col-highlight { background: rgba(247, 229, 231, 0.28); font-weight: 500; }
+    .col-highlight { background: rgba(247, 228, 231, 0.34); font-weight: 500; }
 
     /* Story */
     .story-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.95fr 1.05fr;
       gap: 40px;
       align-items: center;
     }
@@ -824,7 +827,14 @@
       border-radius: 26px;
       padding: 32px;
     }
-    .story-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .story-script-sign {
+      font-family: var(--font-script);
+      font-size: 1.85rem;
+      color: var(--rose-dark);
+      margin-top: 14px;
+      line-height: 1.1;
+    }
+    .story-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .story-badge {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -896,10 +906,16 @@
     .footer-inner {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 24px;
       padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
     .footer-links a:hover { color: var(--rose-dark); text-decoration: underline; }
@@ -958,7 +974,7 @@
     .drawer-body { padding: 20px 24px; flex: 1; overflow-y: auto; }
     .cart-alert-banner {
       background: var(--rose-soft);
-      border: 1px solid rgba(186, 107, 114, 0.35);
+      border: 1px solid rgba(185, 107, 116, 0.35);
       color: var(--text);
       padding: 11px 14px;
       border-radius: 12px;
@@ -1146,18 +1162,38 @@
 <body>
 
   <div class="top-strip">
-    Стерлитамак (самовывоз <strong>р-н Сода</strong>) и бережная доставка <strong>по всей России</strong> · Упаковка и открытка <strong>включены в цену</strong>
+    Стерлитамак (самовывоз <strong>р-н Сода</strong>) и бережная доставка <strong>по всей России</strong> · Фирменная упаковка и открытка <strong>включены в цену</strong>
   </div>
 
   <header>
     <div class="container header-inner">
       <a href="#" class="brand">
-        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" stroke="#C69C5D" stroke-width="1.4" stroke-dasharray="3 3"/>
-          <path d="M32 14C34.5 21 40 26.5 47 29C40 31.5 34.5 37 32 44C29.5 37 24 31.5 17 29C24 26.5 29.5 21 32 14Z" fill="#F7E5E7" stroke="#BA6B72" stroke-width="1.4"/>
-          <path d="M21 19C25 23 28.5 25.5 32 29C35.5 25.5 39 23 43 19" stroke="#5F7A67" stroke-width="1.3" stroke-linecap="round"/>
-          <circle cx="32" cy="29" r="3.6" fill="#C69C5D"/>
-          <path d="M32 44V52" stroke="#5F7A67" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- Фирменный вензель MM с цветочками -->
+        <svg class="brand-logo" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="120" cy="120" rx="86" ry="102" stroke="#6A826B" stroke-width="2.2"/>
+          <ellipse cx="120" cy="120" rx="80" ry="96" stroke="#6A826B" stroke-width="0.9" opacity="0.5"/>
+          <path d="M72 154 C 54 128, 72 86, 114 70 C 136 62, 152 60, 166 64" stroke="#6A826B" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+          <g stroke="#6A826B" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="64" y1="136" x2="64" y2="76" stroke-width="2.6"/>
+            <line x1="64" y1="76" x2="96" y2="130" stroke-width="5"/>
+            <line x1="96" y1="130" x2="128" y2="76" stroke-width="2.4"/>
+            <line x1="128" y1="76" x2="128" y2="136" stroke-width="5"/>
+            <line x1="108" y1="164" x2="108" y2="104" stroke-width="2.6"/>
+            <line x1="108" y1="104" x2="140" y2="158" stroke-width="5"/>
+            <line x1="140" y1="158" x2="172" y2="104" stroke-width="2.4"/>
+            <line x1="172" y1="104" x2="172" y2="164" stroke-width="5"/>
+          </g>
+          <g transform="translate(166,65) rotate(18) scale(1.1)">
+            <path d="M0,-3 C4,-14 10,-14 0,-2 C12,-8 15,-2 2,1 C11,9 6,14 -1,2 C-7,13 -13,8 -2,1 C-14,-2 -11,-8 -1,-2 C-9,-14 -3,-14 0,-3 Z" fill="#D98E96" fill-opacity="0.38" stroke="#D98E96" stroke-width="2"/>
+            <circle cx="0" cy="0" r="2.8" fill="#6A826B"/>
+          </g>
+          <g transform="translate(73,155) rotate(-22) scale(0.9)">
+            <path d="M0,-3 C4,-14 10,-14 0,-2 C12,-8 15,-2 2,1 C11,9 6,14 -1,2 C-7,13 -13,8 -2,1 C-14,-2 -11,-8 -1,-2 C-9,-14 -3,-14 0,-3 Z" fill="#D98E96" fill-opacity="0.38" stroke="#D98E96" stroke-width="2"/>
+            <circle cx="0" cy="0" r="2.8" fill="#6A826B"/>
+          </g>
+          <g transform="translate(95,65) rotate(-24)">
+            <path d="M0,0 C-7,-7 -6,-18 0,-22 C6,-18 7,-7 0,0 Z" fill="#D98E96" fill-opacity="0.4" stroke="#D98E96" stroke-width="2"/>
+          </g>
         </svg>
         <div class="brand-text">
           <strong>Miel &amp; Bloom</strong>
@@ -1204,8 +1240,8 @@
             <span>Бережная пересылка СДЭК и Яндекс Доставкой</span>
           </div>
           <div class="trust-item">
-            <strong>Упаковка в цене</strong>
-            <span>Подарочная слюда, лента и открытка уже включены</span>
+            <strong>Фирменная подача</strong>
+            <span>Упаковка, стикер MM и открытка по уходу в цене</span>
           </div>
         </div>
       </div>
@@ -1382,7 +1418,7 @@
             <tr>
               <td><strong>Упаковка и открытка</strong></td>
               <td>Часто оплачиваются отдельно на кассе</td>
-              <td class="col-highlight">Подарочная слюда, лента и открытка уже входят в цену</td>
+              <td class="col-highlight">Подарочная слюда, стикер MM, лента и памятка по уходу в цене</td>
             </tr>
             <tr>
               <td><strong>Стоимость подарка</strong></td>
@@ -1398,16 +1434,17 @@
   <section id="about">
     <div class="container story-grid">
       <div class="story-card reveal-block">
-        <div class="eyebrow">✦ О мастере и составе</div>
-        <h2>Мастерская Маргариты <em>(Стерлитамак → вся Россия)</em></h2>
+        <div class="eyebrow">✦ Философия бренда MM</div>
+        <h2>Мастерская Маргариты <em>· тихий уют в деталях</em></h2>
         <p style="color: var(--text-muted); margin-top: 12px;">
-          Каждая композиция собирается вручную небольшими шагами — без конвейера и шаблонов.
-          Мы используем качественную косметическую мыльную основу, стойкие натуральные сухоцветы и стабилизированные растения, а гипсовые кашпо и подносы бережно подбираются под стиль каждого букета.
+          Мы верим, что подарок должен не осыпаться через три дня, а согревать каждый раз, когда на него падает взгляд.
+          В <strong>Miel &amp; Bloom</strong> (наш фирменный вензель <em>MM</em>) мы создаем композиции в спокойной, нежной пастели: без резких цветов, из безопасной мыльной основы и натуральных стабилизированных растений. Каждый заказ уезжает с фирменным стикером, атласной лентой и памяткой по уходу.
         </p>
+        <div class="story-script-sign">С любовью и теплом в каждой детали ♥</div>
         <div class="story-badges">
           <span class="story-badge">🫧 Безопасная мыльная основа</span>
           <span class="story-badge">🌿 Стабилизированные цветы</span>
-          <span class="story-badge">🎀 Упаковка и открытка в цене</span>
+          <span class="story-badge">🎀 Открытка и стикер MM в цене</span>
           <span class="story-badge">📦 Бережная отправка по РФ</span>
         </div>
       </div>
@@ -1447,7 +1484,7 @@
         <h3>Всё, что важно знать</h3>
         <details class="faq-item" open>
           <summary>Как ухаживать за мыльным букетом и композицией?</summary>
-          <p>Не поливайте и не опрыскивайте водой. Главное правило — держите подальше от прямых солнечных лучей (чтобы не выгорали нежные оттенки), горячих батарей и высокой влажности (не ставьте на край сырой ванны). Пыль аккуратно сдувается холодным воздухом фена раз в 1–2 месяца. Так композиция простоит 3–5 лет!</p>
+          <p>Не поливайте и не опрыскивайте водой. Главное правило — держите подальше от прямых солнечных лучей (чтобы не выгорали нежные оттенки), горячих батарей и высокой влажности (не ставьте на край сырой ванны). Пыль аккуратно сдувается холодным воздухом фена раз в 1–2 месяца. В каждый заказ мы также вкладываем бумажную открытку-памятку!</p>
         </details>
         <details class="faq-item">
           <summary>Отправляете в другие города? Доедет ли целым?</summary>
@@ -1463,7 +1500,7 @@
         </details>
         <details class="faq-item">
           <summary>Нужно ли доплачивать за упаковку и открытку?</summary>
-          <p>Нет, все цены в каталоге указаны уже с учетом подарочной упаковки (прозрачная слюда, лента) и вкладыша-открытки.</p>
+          <p>Нет, все цены в каталоге указаны уже с учетом подарочной упаковки (прозрачная слюда, лента, фирменный стикер) и открытки-памятки по уходу.</p>
         </details>
       </div>
     </div>
@@ -1472,11 +1509,27 @@
   <footer>
     <div class="container">
       <div class="footer-inner">
-        <div>
-          <strong style="font-family: var(--font-serif); font-size: 1.4rem;">Miel &amp; Bloom · Мастерская Маргариты</strong>
-          <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
-            Стерлитамак (р-н Сода) · Отправка по всей России
-          </p>
+        <div class="footer-brand">
+          <svg style="width:40px; height:40px; flex-shrink:0;" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="120" cy="120" rx="86" ry="102" stroke="#6A826B" stroke-width="2.2"/>
+            <g stroke="#6A826B" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="64" y1="136" x2="64" y2="76" stroke-width="2.6"/>
+              <line x1="64" y1="76" x2="96" y2="130" stroke-width="5"/>
+              <line x1="96" y1="130" x2="128" y2="76" stroke-width="2.4"/>
+              <line x1="128" y1="76" x2="128" y2="136" stroke-width="5"/>
+              <line x1="108" y1="164" x2="108" y2="104" stroke-width="2.6"/>
+              <line x1="108" y1="104" x2="140" y2="158" stroke-width="5"/>
+              <line x1="140" y1="158" x2="172" y2="104" stroke-width="2.4"/>
+              <line x1="172" y1="104" x2="172" y2="164" stroke-width="5"/>
+            </g>
+            <circle cx="166" cy="65" r="10" fill="#D98E96" fill-opacity="0.5"/>
+          </svg>
+          <div>
+            <strong style="font-family: var(--font-serif); font-size: 1.4rem;">MM · Miel &amp; Bloom · Мастерская Маргариты</strong>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+              Стерлитамак (р-н Сода) · Отправка по всей России
+            </p>
+          </div>
         </div>
         <div class="footer-links" id="footerLinks"></div>
       </div>
@@ -1546,7 +1599,7 @@
           <span>Итого:</span>
           <span id="cartTotalPrice">0 ₽</span>
         </div>
-        <div class="total-subnote">Подарочная упаковка и открытка уже включены в цену</div>
+        <div class="total-subnote">Фирменная упаковка и открытка уже включены в цену</div>
         <div class="send-buttons">
           <button class="btn btn-tg" id="sendTgBtn" type="button">Заказать в Telegram</button>
           <button class="btn btn-wa" id="sendWaBtn" type="button">Заказать в WhatsApp</button>
@@ -1574,7 +1627,7 @@
       const path = escapeHtml(img.dataset.path || "");
       img.outerHTML = `
         <div class="img-fallback">
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#BA6B72" stroke-width="1.4">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#B96B74" stroke-width="1.4">
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M12 8v8M8 12h8"></path>
           </svg>
