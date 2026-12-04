@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Контроль 5-минутной стартовой анимации ДО отрисовки страницы (без мерцания) -->
+  <!-- Контроль 5-минутной стартовой анимации + защита от прыжка шрифтов -->
   <script>
     (function () {
       try {
@@ -32,10 +32,20 @@
         if (elapsed >= FIVE_MIN) {
           document.documentElement.classList.add("calm-mode");
         } else {
-          document.documentElement.classList.add("intro-active");
+          document.documentElement.classList.add("intro-active", "intro-pending");
+          // Страховка: если интернет совсем медленный, через 1.2 сек все равно показываем страницу
           setTimeout(function () {
-            document.documentElement.classList.remove("intro-active");
-            document.documentElement.classList.add("calm-mode");
+            var root = document.documentElement;
+            if (root.classList.contains("intro-pending")) {
+              root.classList.remove("intro-pending");
+              root.classList.add("intro-play");
+            }
+          }, 1200);
+
+          setTimeout(function () {
+            var root = document.documentElement;
+            root.classList.remove("intro-active", "intro-pending", "intro-play");
+            root.classList.add("calm-mode");
             document.querySelectorAll(".reveal-block, .card-reveal").forEach(function (el) {
               el.classList.add("is-visible");
               el.classList.remove("card-reveal");
@@ -148,56 +158,70 @@
 
     section, #contact-master { scroll-margin-top: 86px; }
 
-    /* ---- Мягкие Pinterest-анимации при первом визите (до 5 минут) ---- */
+    /* ---- Мягкие Pinterest-анимации при первом визите (запускаются ПОСЛЕ загрузки шрифтов!) ---- */
     @keyframes silkUp {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(24px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes archUnveil {
-      from { opacity: 0; transform: scale(0.95) translateY(14px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
+      from { opacity: 0; transform: scale(0.94) translateY(22px); filter: blur(5px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
     }
-    @keyframes stampSettle {
-      from { opacity: 0; transform: scale(0.86) rotate(-4deg); }
-      to   { opacity: 1; transform: scale(1) rotate(10deg); }
+    @keyframes floatCardIn {
+      from { opacity: 0; transform: translate(-14px, 12px); }
+      to   { opacity: 1; transform: translate(0, 0); }
     }
     @keyframes floatBreath {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-5px); }
+      0%, 100% { opacity: 1; transform: translateY(0px); }
+      50%      { opacity: 1; transform: translateY(-5px); }
+    }
+    @keyframes stampSettle {
+      from { opacity: 0; transform: scale(0.8) rotate(-8deg); }
+      to   { opacity: 1; transform: scale(1) rotate(10deg); }
     }
     @keyframes stampBreath {
-      0%, 100% { transform: rotate(10deg) translateY(0px); }
-      50%      { transform: rotate(12deg) translateY(-3px); }
+      0%, 100% { opacity: 1; transform: rotate(10deg) translateY(0px); }
+      50%      { opacity: 1; transform: rotate(12deg) translateY(-3px); }
     }
 
-    html.intro-active .hero-anim {
+    html.intro-active.intro-pending .hero-anim,
+    html.intro-active.intro-pending .hero-visual,
+    html.intro-active.intro-pending .hero-float-card,
+    html.intro-active.intro-pending .stamp-circle {
       opacity: 0;
-      animation: silkUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    html.intro-active .hero-anim-1 { animation-delay: 0.05s; }
-    html.intro-active .hero-anim-2 { animation-delay: 0.16s; }
-    html.intro-active .hero-anim-3 { animation-delay: 0.27s; }
-    html.intro-active .hero-anim-4 { animation-delay: 0.37s; }
-    html.intro-active .hero-anim-5 { animation-delay: 0.47s; }
 
-    html.intro-active .hero-visual {
+    html.intro-active.intro-play .hero-anim {
       opacity: 0;
-      animation: archUnveil 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+      animation: silkUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    html.intro-active .hero-float-card {
-      animation: floatBreath 5.5s ease-in-out 1.1s infinite;
+    html.intro-active.intro-play .hero-anim-1 { animation-delay: 0.04s; }
+    html.intro-active.intro-play .hero-anim-2 { animation-delay: 0.14s; }
+    html.intro-active.intro-play .hero-anim-3 { animation-delay: 0.25s; }
+    html.intro-active.intro-play .hero-anim-4 { animation-delay: 0.36s; }
+    html.intro-active.intro-play .hero-anim-5 { animation-delay: 0.46s; }
+
+    html.intro-active.intro-play .hero-visual {
+      opacity: 0;
+      animation: archUnveil 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
     }
-    html.intro-active .stamp-circle {
+    html.intro-active.intro-play .hero-float-card {
       opacity: 0;
       animation:
-        stampSettle 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards,
-        stampBreath 7s ease-in-out 1.3s infinite;
+        floatCardIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards,
+        floatBreath 5.5s ease-in-out 1.35s infinite;
+    }
+    html.intro-active.intro-play .stamp-circle {
+      opacity: 0;
+      animation:
+        stampSettle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards,
+        stampBreath 7s ease-in-out 1.45s infinite;
     }
 
     html.intro-active .reveal-block {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     html.intro-active .reveal-block.is-visible {
       opacity: 1;
@@ -206,10 +230,10 @@
 
     html.intro-active .product-card.card-reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(24px);
       transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 0.28s ease;
     }
     html.intro-active .product-card.card-reveal.is-visible {
@@ -223,6 +247,7 @@
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
       }
     }
 
@@ -1567,6 +1592,27 @@
       `;
     }
 
+    function playIntroWhenFontsReady() {
+      var root = document.documentElement;
+      if (!root.classList.contains("intro-active")) return;
+
+      var start = function () {
+        root.classList.remove("intro-pending");
+        requestAnimationFrame(function () {
+          root.classList.add("intro-play");
+        });
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([
+          document.fonts.ready,
+          new Promise(function (resolve) { setTimeout(resolve, 450); })
+        ]).then(start);
+      } else {
+        start();
+      }
+    }
+
     window.initMielAndBloom = function () {
       const cfg = window.SITE_CONFIG || {};
       let items = window.CATALOG_ITEMS || [];
@@ -1629,7 +1675,7 @@
                 setTimeout(() => {
                   el.style.transitionDelay = "";
                   el.classList.remove("card-reveal", "is-visible");
-                }, 850);
+                }, 900);
               }
             }
           });
@@ -1782,7 +1828,7 @@
         }
 
         const revealAttr = useReveal
-          ? `card-reveal" style="transition-delay:${(idx % 3) * 70}ms`
+          ? `card-reveal" style="transition-delay:${(idx % 3) * 85}ms`
           : "";
 
         return `
@@ -2237,12 +2283,13 @@
         });
       });
 
-      setupScrollReveals(".reveal-block");
       syncCartWithStock();
       syncHeroFeatured();
       saveCart();
       renderCatalog();
       renderQuiz();
+      setupScrollReveals(".reveal-block");
+      playIntroWhenFontsReady();
     };
 
     (function loadFreshCatalog() {
@@ -2252,6 +2299,7 @@
       s.onload = window.initMielAndBloom;
       s.onerror = function () {
         document.getElementById("heroFloatTitle").textContent = "Проверьте файл catalog.js";
+        playIntroWhenFontsReady();
       };
       document.body.appendChild(s);
     })();
