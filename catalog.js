@@ -96,7 +96,7 @@ window.CATALOG_ITEMS = [
     "categoryLabel": "Стабилизированные",
     "stock": 1,
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "occasion": [
       "love",
       "mom",
