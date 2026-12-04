@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Miel &amp; Bloom — Бренд-студия и макеты для печати</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <!-- Легкий генератор реальных векторных QR-кодов в браузере -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --soft: #F3ECE3;
+      --card: #FFFFFF;
+      --text: #362A26;
+      --muted: #7A6B65;
+      --sage: #6A826B;
+      --sage-soft: #E3EBE3;
+      --rose: #D98E96;
+      --rose-dark: #B96B74;
+      --rose-soft: #F7E4E7;
+      --lav-soft: #EFEAF7;
+      --gold: #C69C5D;
+      --border: #E6DBD0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Шапка студии */
+    .studio-header {
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-weight: 500; }
+    .script { font-family: 'Great Vibes', 'Cormorant Garamond', cursive; font-weight: 400; }
+
+    .settings-bar {
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+    .settings-grid label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* Вкладки */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--rose); color: var(--text); }
+    .tab-btn.active { background: var(--text); color: #FFF; border-color: var(--text); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(54, 42, 38, 0.04);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .btn-dark { background: var(--text); color: #FFF; }
+    .btn-dark:hover { background: var(--rose-dark); }
+    .btn-soft { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { background: var(--rose-soft); border-color: var(--rose); }
+    .btn-sage { background: var(--sage); color: #FFF; }
+    .btn-sage:hover { opacity: 0.9; }
+
+    /* Брендбук сетка */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .logo-tile {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-tile svg { width: 140px; height: 140px; }
+    .tile-cream { background: #FBF8F3; }
+    .tile-sage { background: #6A826B; color: #FFF; }
+    .tile-rose { background: #F7E4E7; }
+    .tile-dark { background: #362A26; color: #FFF; }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFF;
+      font-size: 12px;
+    }
+    .swatch-color { height: 66px; }
+    .swatch-info { padding: 10px; }
+    .swatch-info strong { display: block; font-size: 12px; }
+    .swatch-info span { color: var(--muted); font-size: 11px; }
+
+    /* Водяной знак */
+    .wm-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .wm-controls { display: flex; flex-direction: column; gap: 14px; }
+    .wm-canvas-wrap {
+      background: var(--soft);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .wm-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+    .wm-item {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .wm-item canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Плашка-пост & Аватарка */
+    .social-exports {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .preview-canvas {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+
+    /* =====================================================
+       ПЕЧАТНЫЕ МАКЕТЫ (Точные размеры в мм для A4 PDF!)
+       ===================================================== */
+    .print-sheet {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+    .print-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Визитка 90х50 мм */
+    .cards-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .biz-card {
+      width: 90mm;
+      height: 50mm;
+      border: 0.4pt dashed #CFC3B7;
+      border-radius: 2mm;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5mm;
+    }
+    .biz-front {
+      background: #6A826B;
+      color: #FBF8F3;
+      text-align: center;
+    }
+    .biz-front .biz-sub {
+      font-size: 7pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 2mm;
+    }
+    .biz-back {
+      background: #FBF8F3;
+      color: #362A26;
+      display: grid;
+      grid-template-columns: 1fr 24mm;
+      gap: 4mm;
+      align-items: center;
+      padding: 5mm 6mm;
+    }
+    .biz-back-info h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13pt;
+      margin-bottom: 1mm;
+    }
+    .biz-back-info .tagline {
+      font-size: 7pt;
+      color: #6A826B;
+      font-weight: 700;
+      margin-bottom: 3mm;
+    }
+    .biz-contacts {
+      font-size: 7.2pt;
+      line-height: 1.5;
+      color: #4A3D39;
+    }
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1mm;
+      text-align: center;
+    }
+    .qr-box small { font-size: 5.8pt; color: #7A6B65; font-weight: 600; }
+
+    /* Открытка-памятка по уходу 100х140 мм */
+    .care-card {
+      width: 100mm;
+      height: 140mm;
+      border: 0.4pt dashed #CFC3B7;
+      padding: 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .care-front {
+      background: #FBF8F3;
+      text-align: center;
+      align-items: center;
+    }
+    .care-front-inner {
+      border: 0.7pt solid #D7C6B6;
+      width: 100%;
+      height: 100%;
+      border-radius: 40mm 40mm 3mm 3mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6mm;
+      background: linear-gradient(180deg, #FBF8F3 0%, #F7E4E7 100%);
+    }
+    .care-back {
+      background: #FBF8F3;
+      color: #362A26;
+    }
+    .care-back h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15pt;
+      text-align: center;
+      margin-bottom: 3mm;
+      color: #362A26;
+    }
+    .care-rules {
+      display: flex;
+      flex-direction: column;
+      gap: 3.2mm;
+      font-size: 7.8pt;
+      line-height: 1.35;
+    }
+    .care-rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 3mm;
+      background: #FFFFFF;
+      border: 0.4pt solid #E8DDD2;
+      padding: 2.5mm 3mm;
+      border-radius: 2.5mm;
+    }
+    .care-rule-ico { font-size: 11pt; flex-shrink: 0; line-height: 1.1; }
+    .care-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+      padding-top: 3mm;
+      border-top: 0.5pt solid #E2D5C8;
+    }
+
+    /* Круглые стикеры Ø 50 мм */
+    .stickers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 50mm);
+      gap: 6mm;
+    }
+    .sticker-circle {
+      width: 50mm;
+      height: 50mm;
+      border-radius: 50%;
+      border: 0.4pt dashed #C69C5D;
+      background: #FBF8F3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4mm;
+    }
+    .sticker-circle.alt { background: #F7E4E7; }
+    .sticker-circle.sage { background: #E3EBE3; }
+
+    /* Бирка 50х85 мм */
+    .tags-row { display: flex; flex-wrap: wrap; gap: 10mm; }
+    .hang-tag {
+      width: 50mm;
+      height: 85mm;
+      border: 0.4pt dashed #CFC3B7;
+      border-radius: 3mm;
+      background: #FBF8F3;
+      padding: 6mm 4mm 5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+    .hole-dot {
+      width: 4mm;
+      height: 4mm;
+      border-radius: 50%;
+      border: 0.5pt solid #B5A79C;
+      background: #FFF;
+    }
+
+    /* Штамп Ø 40 мм */
+    .stamp-preview {
+      width: 44mm;
+      height: 44mm;
+      border: 1px solid #E8DDD2;
+      background: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+
+    /* Упаковка и лента */
+    .packaging-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .ribbon-strip {
+      height: 28mm;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    /* Правила печати: печатается ТОЛЬКО выбранный лист! */
+    @media print {
+      body * { visibility: hidden; }
+      .print-target, .print-target * { visibility: visible; }
+      .print-target {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+
+    @media (max-width: 860px) {
+      .settings-grid, .brand-grid, .palette-row, .wm-grid, .social-exports, .packaging-preview {
+        grid-template-columns: 1fr;
+      }
+      .stickers-grid { grid-template-columns: repeat(2, 50mm); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="studio-header no-print">
+    <div class="wrap head-row">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div id="headerLogoSlot" style="width:44px; height:44px;"></div>
+        <div>
+          <h1 style="font-size:1.55rem; line-height:1.1;">Miel &amp; Bloom · Бренд-студия</h1>
+          <span style="font-size:12px; color:var(--muted);">Вензель MM, водяные знаки, QR-визитки, открытки и макеты печати</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-soft">← На сайт</a>
+        <a href="admin.html" class="btn btn-soft">В админку</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Единые данные (меняешь ссылку на новый домен тут — QR-коды на всех макетах обновляются сами!) -->
+  <div class="settings-bar no-print">
+    <div class="wrap settings-grid">
+      <div>
+        <label>Ссылка на сайт (для QR-кода на всех макетах)</label>
+        <input type="text" id="cfgSiteUrl" value="https://soniiaaii.github.io/miel-and-bloom/" />
+      </div>
+      <div>
+        <label>Ник в Telegram</label>
+        <input type="text" id="cfgTg" value="@miel_bloom_str" />
+      </div>
+      <div>
+        <label>Телефон / WhatsApp</label>
+        <input type="text" id="cfgPhone" value="+7 (900) 000-00-00" />
+      </div>
+      <div>
+        <label>Город</label>
+        <input type="text" id="cfgCity" value="Стерлитамак (р-н Сода) · Доставка РФ" />
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="tabs no-print">
+      <button class="tab-btn active" data-tab="tabBrand" type="button">1. Логотип MM и Палитра</button>
+      <button class="tab-btn" data-tab="tabWatermark" type="button">2. Водяной знак на фото и видео</button>
+      <button class="tab-btn" data-tab="tabSocial" type="button">3. Плашка-знакомство и Аватар (PNG)</button>
+      <button class="tab-btn" data-tab="tabPrint" type="button">4. Печать: Визитки, Открытки, Стикеры, Бирки</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: БРЕНД И ЛОГОТИП -->
+    <section id="tabBrand" class="tab-panel active">
+      <div class="panel-card">
+        <h2>Вензель «MM» с цветочками — основа бренда</h2>
+        <p style="font-size:14px; color:var(--muted); margin-top:6px;">
+          Две переплетенные буквы <strong>M</strong> (<em>Miel &amp; Bloom · Мастерская Маргариты</em>) в нежном цветочном обрамлении.
+          Нажми <strong>SVG</strong> — чтобы отдать в типографию для лент/пакетов/печати, или <strong>PNG</strong> — чтобы накладывать на картинки и сторис.
+        </p>
+
+        <div class="brand-grid">
+          <div class="logo-tile tile-cream">
+            <div id="logoPreviewSage"></div>
+            <strong>Шалфей + Пион</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft" onclick="downloadLogoSVG('#6A826B', '#D98E96', 'oval', 'mm-logo-sage')" type="button">SVG</button>
+              <button class="btn btn-dark" onclick="downloadLogoPNG('#6A826B', '#D98E96', 'oval', 'mm-logo-sage')" type="button">PNG</button>
+            </div>
+          </div>
+          <div class="logo-tile tile-rose">
+            <div id="logoPreviewCocoa"></div>
+            <strong>Какао + Пыльная роза</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft" onclick="downloadLogoSVG('#362A26', '#B96B74', 'oval', 'mm-logo-cocoa')" type="button">SVG</button>
+              <button class="btn btn-dark" onclick="downloadLogoPNG('#362A26', '#B96B74', 'oval', 'mm-logo-cocoa')" type="button">PNG</button>
+            </div>
+          </div>
+          <div class="logo-tile tile-sage">
+            <div id="logoPreviewWhiteOnSage"></div>
+            <strong>Белый (для пакетов/лент)</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft" onclick="downloadLogoSVG('#FBF8F3', '#F7E4E7', 'oval', 'mm-logo-white')" type="button">SVG</button>
+              <button class="btn btn-dark" onclick="downloadLogoPNG('#FBF8F3', '#F7E4E7', 'oval', 'mm-logo-white')" type="button">PNG</button>
+            </div>
+          </div>
+          <div class="logo-tile tile-dark">
+            <div id="logoPreviewGold"></div>
+            <strong>Золотой премиум</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft" onclick="downloadLogoSVG('#D6B174', '#F3C7CB', 'oval', 'mm-logo-gold')" type="button">SVG</button>
+              <button class="btn btn-dark" onclick="downloadLogoPNG('#D6B174', '#F3C7CB', 'oval', 'mm-logo-gold')" type="button">PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Палитра «Спокойный дофамин»</h2>
+        <p style="font-size:14px; color:var(--muted);">Мягкие, умиротворяющие пастельные оттенки без кислотности — чтобы букеты выглядели дорого и нежно.</p>
+        <div class="palette-row">
+          <div class="swatch"><div class="swatch-color" style="background:#FBF8F3;"></div><div class="swatch-info"><strong>Молочный зефир</strong><span>#FBF8F3 · Фон</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F7E4E7;"></div><div class="swatch-info"><strong>Пудровый румянец</strong><span>#F7E4E7 · Воздух</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E9A6AE;"></div><div class="swatch-info"><strong>Нежный пион</strong><span>#E9A6AE · Акцент</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#6A826B;"></div><div class="swatch-info"><strong>Шалфей</strong><span>#6A826B · База</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#C5B4D9;"></div><div class="swatch-info"><strong>Лаванда пастель</strong><span>#C5B4D9 · Дофамин</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#362A26;"></div><div class="swatch-info"><strong>Горький какао</strong><span>#362A26 · Текст</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Идея для атласной ленты и пакета</h2>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Вот как вензель MM смотрится на сатиновой ленте шириной 20–25 мм (заказывается в типографии по скачанному выше SVG).</p>
+        <div class="packaging-preview">
+          <div class="ribbon-strip" style="background:#6A826B; color:#FBF8F3;">
+            <span class="script" style="font-size:1.5rem;">Miel &amp; Bloom</span>
+            <span style="font-size:11px; letter-spacing:0.15em;">✦ MM ✦</span>
+            <span class="script" style="font-size:1.5rem;">Miel &amp; Bloom</span>
+          </div>
+          <div class="ribbon-strip" style="background:#F7E4E7; color:#362A26;">
+            <span class="script" style="font-size:1.5rem; color:#B96B74;">Miel &amp; Bloom</span>
+            <span style="font-size:11px; letter-spacing:0.15em;">✦ С ЛЮБОВЬЮ ✦</span>
+            <span class="script" style="font-size:1.5rem; color:#B96B74;">Miel &amp; Bloom</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ВОДЯНОЙ ЗНАК НА ФОТО И ВИДЕО -->
+    <section id="tabWatermark" class="tab-panel">
+      <div class="panel-card">
+        <h2>Водяной знак для ВИДЕО (Reels / VK Клипы / Shorts)</h2>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+          Скачайте готовый прозрачный PNG и в программе <strong>CapCut / InShot</strong> добавьте как «Наложение» в угол видео на всю длину — никто не сможет выдать мамин ролик за свой!
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button class="btn btn-dark" onclick="downloadVideoWatermark('#FFFFFF')" type="button">⬇ Скачать белый водяной знак PNG (для видео)</button>
+          <button class="btn btn-soft" onclick="downloadVideoWatermark('#362A26')" type="button">⬇ Скачать темный водяной знак PNG (для светлых видео)</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Нанести авторский знак на ФОТО (прямо здесь за 5 секунд)</h2>
+        <div class="wm-grid" style="margin-top:16px;">
+          <div class="wm-controls">
+            <div>
+              <label>1. Выберите 1 или сразу много фото</label>
+              <input type="file" id="wmFileInput" accept="image/*" multiple />
+            </div>
+            <div>
+              <label>2. Расположение и защита</label>
+              <select id="wmLayout">
+                <option value="corner">Деликатно в правом нижнем углу (для сайта/Pinterest)</option>
+                <option value="center">Нежно по центру-низу (защита для Авито/ВК)</option>
+                <option value="double">Двойная защита (угол + тонкий узор по кадру)</option>
+              </select>
+            </div>
+            <div>
+              <label>3. Цвет знака</label>
+              <select id="wmColor">
+                <option value="#FFFFFF">Белый (лучше видно на цветах и зелени)</option>
+                <option value="#362A26">Какао темный (для очень белого фона)</option>
+              </select>
+            </div>
+            <div>
+              <label>4. Прозрачность: <span id="wmOpacityVal">48%</span></label>
+              <input type="range" id="wmOpacity" min="15" max="85" value="48" />
+            </div>
+            <div>
+              <label>5. Подпись под вензелем</label>
+              <input type="text" id="wmLabelText" value="Miel & Bloom · @miel_bloom_str" />
+            </div>
+            <button class="btn btn-sage" id="wmDownloadAllBtn" type="button" style="display:none;">⬇ Скачать все обработанные фото</button>
+          </div>
+
+          <div class="wm-canvas-wrap" id="wmCanvasWrap">
+            <span style="color:var(--muted); font-size:14px; text-align:center;">Выберите фотографии букетов слева — здесь сразу появится живое превью с вашим вензелем MM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ОЗНАКОМИТЕЛЬНАЯ ПЛАШКА И АВАТАРКА -->
+    <section id="tabSocial" class="tab-panel">
+      <div class="panel-card">
+        <h2>Готовая графика для соцсетей, чатов и Яндекс Карт</h2>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:20px;">
+          Данные и QR-код берутся из верхней панели настроек. Скачивается в идеальном качестве PNG.
+        </p>
+        <div class="social-exports">
+          <div>
+            <h3 style="margin-bottom:10px;">Ознакомительная плашка (1080×1350)</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+              Для закрепленного поста в ВК, Telegram, статуса WhatsApp, Pinterest и чатов: что предлагаете, цены, доставка и QR на сайт.
+            </p>
+            <canvas id="introPosterCanvas" class="preview-canvas" width="1080" height="1350"></canvas>
+            <div>
+              <button class="btn btn-dark" onclick="downloadCanvas('introPosterCanvas', 'miel-bloom-znacomstvo.png')" type="button">⬇ Скачать плашку PNG (1080×1350)</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom:10px;">Аватарка для профилей (1000×1000)</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+              Идеально ложится в кружок аватарки ВК, Telegram, WhatsApp Business, Авито и Яндекс Карт / 2ГИС.
+            </p>
+            <canvas id="avatarCanvas" class="preview-canvas" width="1000" height="1000" style="max-width:300px;"></canvas>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn btn-dark" onclick="downloadCanvas('avatarCanvas', 'miel-bloom-avatar.png')" type="button">⬇ Скачать аватар PNG</button>
+              <button class="btn btn-soft" onclick="toggleAvatarTheme()" type="button">Сменить фон (Розовый / Шалфей)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ПЕЧАТНЫЕ МАКЕТЫ В МИЛЛИМЕТРАХ -->
+    <section id="tabPrint" class="tab-panel">
+      <!-- 1. Визитка -->
+      <div class="print-sheet" id="sheetBizCard">
+        <div class="print-sheet-head no-print">
+          <div>
+            <h3>1. Двухсторонняя визитка (90 × 50 мм)</h3>
+            <span style="font-size:13px; color:var(--muted);">Вкладывается в заказ или дается знакомым — с живым QR-кодом</span>
+          </div>
+          <button class="btn btn-dark" onclick="printSection('sheetBizCard')" type="button">🖨 Печать / Сохранить в PDF</button>
+        </div>
+        <div class="cards-pair">
+          <div class="biz-card biz-front">
+            <div id="printBizLogo" style="width:24mm; height:24mm;"></div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:14pt; letter-spacing:0.06em; margin-top:1mm;">MIEL &amp; BLOOM</div>
+            <div class="biz-sub">Мастерская Маргариты</div>
+          </div>
+
+          <div class="biz-card biz-back">
+            <div class="biz-back-info">
+              <h4>Цветы, которые не вянут</h4>
+              <div class="tagline">Мыльные и стабилизированные букеты</div>
+              <div class="biz-contacts">
+                <div>Telegram: <strong class="dyn-tg"></strong></div>
+                <div>WhatsApp: <strong class="dyn-phone"></strong></div>
+                <div class="dyn-city" style="margin-top:1mm; color:#7A6B65;"></div>
+              </div>
+            </div>
+            <div class="qr-box">
+              <div class="dyn-qr" data-size="22" data-color="#362A26"></div>
+              <small>Каталог в наличии</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Открытка по уходу -->
+      <div class="print-sheet" id="sheetCareCard">
+        <div class="print-sheet-head no-print">
+          <div>
+            <h3>2. Открытка и инструкция по уходу (100 × 140 мм)</h3>
+            <span style="font-size:13px; color:var(--muted);">Лицевая сторона («С любовью») и оборот с правилами ухода + QR</span>
+          </div>
+          <button class="btn btn-dark" onclick="printSection('sheetCareCard')" type="button">🖨 Печать / Сохранить в PDF</button>
+        </div>
+        <div class="cards-pair">
+          <div class="care-card care-front">
+            <div class="care-front-inner">
+              <div id="printCareLogo" style="width:36mm; height:36mm; margin-bottom:4mm;"></div>
+              <div class="script" style="font-size:26pt; color:#B96B74; line-height:1;">С любовью</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:14pt; margin-top:3mm; letter-spacing:0.04em;">MIEL &amp; BLOOM</div>
+              <div style="font-size:7.5pt; color:#7A6B65; margin-top:2mm;">Композиция ручной работы, которая<br>будет радовать вас годами</div>
+            </div>
+          </div>
+
+          <div class="care-card care-back">
+            <div>
+              <h4>Памятка по уходу за букетом</h4>
+              <div class="care-rules">
+                <div class="care-rule">
+                  <div class="care-rule-ico">☀️</div>
+                  <div><strong>Берегите от прямого солнца</strong> — так нежные пастельные лепестки не выгорят и останутся яркими.</div>
+                </div>
+                <div class="care-rule">
+                  <div class="care-rule-ico">🔥</div>
+                  <div><strong>Не ставьте к батарее и плите</strong> — держите при обычной комнатной температуре подальше от жара.</div>
+                </div>
+                <div class="care-rule">
+                  <div class="care-rule-ico">💧</div>
+                  <div><strong>Не поливайте водой</strong> — избегайте постоянной сырости (не ставьте на мокрый край ванны).</div>
+                </div>
+                <div class="care-rule">
+                  <div class="care-rule-ico">🌬️</div>
+                  <div><strong>Уход от пыли</strong> — раз в 1–2 месяца просто сдуйте пыль прохладным воздухом фена.</div>
+                </div>
+                <div class="care-rule">
+                  <div class="care-rule-ico">🫧</div>
+                  <div><strong>Мыльные цветы</strong> — при желании лепестки можно использовать для мытья рук или теплой ванны.</div>
+                </div>
+              </div>
+            </div>
+            <div class="care-foot">
+              <div style="font-size:7pt; line-height:1.45; color:#5A4E4A;">
+                <strong>Хотите заказать подарок?</strong><br>
+                Наведите камеру на QR-код и выберите работу из наличия:<br>
+                <span class="dyn-tg"></span> · <span class="dyn-phone"></span>
+              </div>
+              <div class="qr-box">
+                <div class="dyn-qr" data-size="18" data-color="#6A826B"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Круглые стикеры на коробки/пакеты -->
+      <div class="print-sheet" id="sheetStickers">
+        <div class="print-sheet-head no-print">
+          <div>
+            <h3>3. Круглые стикеры на упаковку и пакеты (Ø 50 мм)</h3>
+            <span style="font-size:13px; color:var(--muted);">Распечатайте на самоклеящейся бумаге (6 шт. на блок, легко наклеить на крафт-пакет)</span>
+          </div>
+          <button class="btn btn-dark" onclick="printSection('sheetStickers')" type="button">🖨 Печать / Сохранить в PDF</button>
+        </div>
+        <div class="stickers-grid" id="stickersContainer"></div>
+      </div>
+
+      <!-- 4. Бирки и штамп -->
+      <div class="print-sheet" id="sheetTagsAndStamp">
+        <div class="print-sheet-head no-print">
+          <div>
+            <h3>4. Бирки на ленту (50 × 85 мм) и макет печати-штампа (Ø 40 мм)</h3>
+            <span style="font-size:13px; color:var(--muted);">Бирка привязывается к букету или пакету; макет штампа можно отдать в мастерскую печатей</span>
+          </div>
+          <button class="btn btn-dark" onclick="printSection('sheetTagsAndStamp')" type="button">🖨 Печать / Сохранить в PDF</button>
+        </div>
+        <div class="tags-row">
+          <div class="hang-tag">
+            <div class="hole-dot"></div>
+            <div id="printTagLogo1" style="width:30mm; height:30mm;"></div>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:12pt; font-weight:600;">MIEL &amp; BLOOM</div>
+              <div style="font-size:6.5pt; color:#6A826B; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-top:1mm;">Сделано с душой</div>
+            </div>
+            <div class="script" style="font-size:14pt; color:#B96B74;">для вас ♥</div>
+          </div>
+
+          <div class="hang-tag" style="background:#F7E4E7;">
+            <div class="hole-dot"></div>
+            <div style="font-size:7pt; font-weight:700; color:#362A26; margin-top:2mm;">ОТКРОЙТЕ КАТАЛОГ</div>
+            <div class="dyn-qr" data-size="25" data-color="#362A26"></div>
+            <div style="font-size:6.5pt; line-height:1.4; color:#4A3D39;">
+              Невянущие композиции<br>
+              <strong class="dyn-tg"></strong><br>
+              <span class="dyn-phone"></span>
+            </div>
+          </div>
+
+          <!-- Макет печати для типографии / крафт-пакетов -->
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;">
+            <div class="stamp-preview" id="stampSvgBox"></div>
+            <span style="font-size:11px; color:var(--muted);">Макет печати Ø 40 мм</span>
+            <button class="btn btn-soft no-print" onclick="downloadStampSVG()" type="button">⬇ Скачать вектор печати (SVG)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="catalog.js" onerror="void 0"></script>
+  <script>
+    // Векторный вензель MM с 3 нежными цветочками и листьями (100% чистый SVG без внешних шрифтов!)
+    function getMonogramSVG(mainColor = "#6A826B", flowerColor = "#D98E96", mode = "oval") {
+      const ovalFrame = mode === "oval" ? `
+        <ellipse cx="120" cy="120" rx="86" ry="102" fill="none" stroke="${mainColor}" stroke-width="1.8"/>
+        <ellipse cx="120" cy="120" rx="81" ry="97" fill="none" stroke="${mainColor}" stroke-width="0.65" opacity="0.5"/>
+      ` : (mode === "stamp" ? `
+        <circle cx="120" cy="120" r="108" fill="none" stroke="${mainColor}" stroke-width="2.6"/>
+        <circle cx="120" cy="120" r="101" fill="none" stroke="${mainColor}" stroke-width="0.9" stroke-dasharray="3 4"/>
+      ` : "");
+
+      const flower = (cx, cy, scale = 1, rot = 0) => `
+        <g transform="translate(${cx},${cy}) rotate(${rot}) scale(${scale})">
+          <path d="M0,-3 C4,-14 10,-14 0,-2 C12,-8 15,-2 2,1 C11,9 6,14 -1,2 C-7,13 -13,8 -2,1 C-14,-2 -11,-8 -1,-2 C-9,-14 -3,-14 0,-3 Z"
+                fill="${flowerColor}" fill-opacity="0.32" stroke="${flowerColor}" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="0" cy="0" r="2.6" fill="${mainColor}"/>
+        </g>
+      `;
+
+      const bud = (cx, cy, rot = 0) => `
+        <g transform="translate(${cx},${cy}) rotate(${rot})">
+          <path d="M0,0 C-7,-7 -6,-18 0,-22 C6,-18 7,-7 0,0 Z" fill="${flowerColor}" fill-opacity="0.35" stroke="${flowerColor}" stroke-width="1.6"/>
+          <path d="M-5,-2 C-3,-8 0,-9 0,-15 C0,-9 3,-8 5,-2" fill="none" stroke="${mainColor}" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+      `;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        ${ovalFrame}
+        <!-- Изящная растительная ветвь сквозь вензель -->
+        <path d="M72 154 C 54 128, 72 86, 114 70 C 136 62, 152 60, 166 64" fill="none" stroke="${mainColor}" stroke-width="1.4" stroke-linecap="round" opacity="0.82"/>
+        <path d="M78 106 Q 66 104 68 94 Q 78 96 78 106 Z" fill="${mainColor}" fill-opacity="0.25" stroke="${mainColor}" stroke-width="1.2"/>
+        <path d="M138 64 Q 142 52 152 55 Q 147 65 138 64 Z" fill="${mainColor}" fill-opacity="0.25" stroke="${mainColor}" stroke-width="1.2"/>
+        <path d="M172 126 Q 186 122 184 112 Q 173 116 172 126 Z" fill="${mainColor}" fill-opacity="0.25" stroke="${mainColor}" stroke-width="1.2"/>
+
+        <!-- Первая M (левая-верхняя, высокий контраст штрихов) -->
+        <g stroke="${mainColor}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <line x1="64" y1="136" x2="64" y2="76" stroke-width="2.1"/>
+          <line x1="57" y1="76" x2="69" y2="76" stroke-width="1.8"/>
+          <line x1="56" y1="136" x2="72" y2="136" stroke-width="1.8"/>
+          <line x1="64" y1="76" x2="96" y2="130" stroke-width="4.5"/>
+          <line x1="96" y1="130" x2="128" y2="76" stroke-width="2.0"/>
+          <line x1="128" y1="76" x2="128" y2="136" stroke-width="4.5"/>
+          <line x1="120" y1="136" x2="135" y2="136" stroke-width="1.8"/>
+          <line x1="122" y1="76" x2="133" y2="76" stroke-width="1.8"/>
+        </g>
+
+        <!-- Вторая M (правая-нижняя, переплетенная) -->
+        <g stroke="${mainColor}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <line x1="108" y1="164" x2="108" y2="104" stroke-width="2.1"/>
+          <line x1="101" y1="104" x2="113" y2="104" stroke-width="1.8"/>
+          <line x1="100" y1="164" x2="116" y2="164" stroke-width="1.8"/>
+          <line x1="108" y1="104" x2="140" y2="158" stroke-width="4.5"/>
+          <line x1="140" y1="158" x2="172" y2="104" stroke-width="2.0"/>
+          <line x1="172" y1="104" x2="172" y2="164" stroke-width="4.5"/>
+          <line x1="164" y1="164" x2="180" y2="164" stroke-width="1.8"/>
+          <line x1="166" y1="104" x2="178" y2="104" stroke-width="1.8"/>
+        </g>
+
+        <!-- Три нежных цветочка на вензеле -->
+        ${flower(166, 65, 1.05, 18)}
+        ${flower(73, 155, 0.88, -22)}
+        ${bud(95, 65, -24)}
+      </svg>`;
+    }
+
+    function getStampSVG() {
+      const inner = getMonogramSVG("#362A26", "#362A26", "stamp").replace("</svg>", "");
+      return inner + `
+        <text x="120" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" letter-spacing="2.2" fill="#362A26">MIEL &amp; BLOOM</text>
+        <text x="120" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="bold" letter-spacing="2.5" fill="#362A26">РУЧНАЯ РАБОТА</text>
+      </svg>`;
+    }
+
+    // Автоподстановка контактов из catalog.js если он есть рядом
+    if (window.SITE_CONFIG) {
+      const c = window.SITE_CONFIG;
+      if (c.telegramUsername) {
+        const clean = c.telegramUsername.replace(/^@/, "");
+        document.getElementById("cfgTg").value = "@" + clean;
+        document.getElementById("wmLabelText").value = "Miel & Bloom · @" + clean;
+      }
+      if (c.whatsappNumber) {
+        document.getElementById("cfgPhone").value = "+" + c.whatsappNumber.replace(/\D/g, "");
+      }
+    }
+
+    // Отрисовка логотипов в DOM
+    document.getElementById("headerLogoSlot").innerHTML = getMonogramSVG("#6A826B", "#D98E96", "oval");
+    document.getElementById("logoPreviewSage").innerHTML = getMonogramSVG("#6A826B", "#D98E96", "oval");
+    document.getElementById("logoPreviewCocoa").innerHTML = getMonogramSVG("#362A26", "#B96B74", "oval");
+    document.getElementById("logoPreviewWhiteOnSage").innerHTML = getMonogramSVG("#FBF8F3", "#F7E4E7", "oval");
+    document.getElementById("logoPreviewGold").innerHTML = getMonogramSVG("#D6B174", "#F3C7CB", "oval");
+
+    document.getElementById("printBizLogo").innerHTML = getMonogramSVG("#FBF8F3", "#F7E4E7", "oval");
+    document.getElementById("printCareLogo").innerHTML = getMonogramSVG("#6A826B", "#D98E96", "oval");
+    document.getElementById("printTagLogo1").innerHTML = getMonogramSVG("#6A826B", "#D98E96", "oval");
+    document.getElementById("stampSvgBox").innerHTML = getStampSVG();
+
+    // Стикеры (6 шт.)
+    const stickerStyles = [
+      { cls: "", main: "#6A826B", fl: "#D98E96" },
+      { cls: "alt", main: "#362A26", fl: "#B96B74" },
+      { cls: "sage", main: "#362A26", fl: "#6A826B" },
+      { cls: "", main: "#362A26", fl: "#B96B74" },
+      { cls: "alt", main: "#6A826B", fl: "#B96B74" },
+      { cls: "sage", main: "#6A826B", fl: "#D98E96" }
+    ];
+    document.getElementById("stickersContainer").innerHTML = stickerStyles.map(st => `
+      <div class="sticker-circle ${st.cls}">
+        <div style="width:26mm; height:26mm;">${getMonogramSVG(st.main, st.fl, "oval")}</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:9.5pt; font-weight:600; margin-top:1mm;">MIEL &amp; BLOOM</div>
+        <div style="font-size:6pt; letter-spacing:0.1em; text-transform:uppercase; color:#6A826B; font-weight:700;">Ручная работа · с любовью</div>
+      </div>
+    `).join("");
+
+    // Скачивание SVG и PNG логотипов
+    function triggerDownload(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    window.downloadLogoSVG = function (main, flower, mode, name) {
+      const svg = getMonogramSVG(main, flower, mode);
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, name + ".svg");
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    window.downloadStampSVG = function () {
+      const svg = getStampSVG();
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, "miel-bloom-stamp-40mm.svg");
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    function svgStringToImage(svgStr) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    window.downloadLogoPNG = async function (main, flower, mode, name) {
+      const img = await svgStringToImage(getMonogramSVG(main, flower, mode));
+      const canvas = document.createElement("canvas");
+      canvas.width = 1000; canvas.height = 1000;
+      canvas.getContext("2d").drawImage(img, 0, 0, 1000, 1000);
+      triggerDownload(canvas.toDataURL("image/png"), name + ".png");
+    };
+
+    window.downloadVideoWatermark = async function (color) {
+      await (document.fonts ? document.fonts.ready : Promise.resolve());
+      const canvas = document.createElement("canvas");
+      canvas.width = 900; canvas.height = 420;
+      const ctx = canvas.getContext("2d");
+      ctx.globalAlpha = 0.72;
+      const img = await svgStringToImage(getMonogramSVG(color, color, "oval"));
+      ctx.drawImage(img, 320, 10, 260, 260);
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.font = "600 46px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText("MIEL & BLOOM", 450, 322);
+      ctx.font = "600 24px 'Manrope', sans-serif";
+      ctx.fillText(document.getElementById("wmLabelText").value || "@miel_bloom_str", 450, 366);
+      triggerDownload(canvas.toDataURL("image/png"), color === "#FFFFFF" ? "watermark-video-white.png" : "watermark-video-dark.png");
+    };
+
+    // --- Генерация QR-кодов на все макеты ---
+    function makeQrSvg(text, sizeMm, color) {
+      if (typeof qrcode === "undefined") return `<div style="font-size:7pt; color:#B96B74;">QR онлайн</div>`;
+      const qr = qrcode(0, "M");
+      qr.addData(text || "https://soniiaaii.github.io/miel-and-bloom/");
+      qr.make();
+      const count = qr.getModuleCount();
+      let paths = "";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) paths += `<rect x="${c}" y="${r}" width="1" height="1" fill="${color}"/>`;
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${count} ${count}" style="width:${sizeMm}mm; height:${sizeMm}mm; display:block;">${paths}</svg>`;
+    }
+
+    function syncAllBrandData() {
+      const url = document.getElementById("cfgSiteUrl").value.trim() || "https://soniiaaii.github.io/miel-and-bloom/";
+      const tg = document.getElementById("cfgTg").value.trim();
+      const phone = document.getElementById("cfgPhone").value.trim();
+      const city = document.getElementById("cfgCity").value.trim();
+
+      document.querySelectorAll(".dyn-tg").forEach(el => el.textContent = tg);
+      document.querySelectorAll(".dyn-phone").forEach(el => el.textContent = phone);
+      document.querySelectorAll(".dyn-city").forEach(el => el.textContent = city);
+      document.querySelectorAll(".dyn-qr").forEach(el => {
+        el.innerHTML = makeQrSvg(url, el.dataset.size || 20, el.dataset.color || "#362A26");
+      });
+
+      renderSocialGraphics();
+    }
+
+    ["cfgSiteUrl", "cfgTg", "cfgPhone", "cfgCity"].forEach(id => {
+      document.getElementById(id).addEventListener("input", syncAllBrandData);
+    });
+
+    // --- Ознакомительная плашка (1080x1350) и Аватарка (1000x1000) ---
+    let avatarTheme = "rose";
+    window.toggleAvatarTheme = function () {
+      avatarTheme = avatarTheme === "rose" ? "sage" : "rose";
+      renderSocialGraphics();
+    };
+
+    function drawQrOnCanvas(ctx, text, x, y, sizePx, color) {
+      if (typeof qrcode === "undefined") return;
+      const qr = qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const cell = sizePx / count;
+      ctx.fillStyle = color;
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+    }
+
+    async function renderSocialGraphics() {
+      await (document.fonts ? document.fonts.ready : Promise.resolve());
+      const url = document.getElementById("cfgSiteUrl").value.trim();
+      const tg = document.getElementById("cfgTg").value.trim();
+      const phone = document.getElementById("cfgPhone").value.trim();
+      const city = document.getElementById("cfgCity").value.trim();
+
+      // 1. Аватарка 1000x1000
+      const av = document.getElementById("avatarCanvas");
+      const actx = av.getContext("2d");
+      actx.clearRect(0, 0, 1000, 1000);
+      actx.fillStyle = avatarTheme === "rose" ? "#F7E4E7" : "#6A826B";
+      actx.fillRect(0, 0, 1000, 1000);
+      const avLogo = await svgStringToImage(avatarTheme === "rose"
+        ? getMonogramSVG("#362A26", "#B96B74", "oval")
+        : getMonogramSVG("#FBF8F3", "#F7E4E7", "oval"));
+      actx.drawImage(avLogo, 175, 110, 650, 650);
+      actx.fillStyle = avatarTheme === "rose" ? "#362A26" : "#FBF8F3";
+      actx.textAlign = "center";
+      actx.font = "600 56px 'Cormorant Garamond', Georgia, serif";
+      actx.fillText("MIEL & BLOOM", 500, 835);
+      actx.font = "600 24px 'Manrope', sans-serif";
+      actx.fillText("МАСТЕРСКАЯ МАРГАРИТЫ", 500, 882);
+
+      // 2. Ознакомительная плашка бренда 1080x1350
+      const pc = document.getElementById("introPosterCanvas");
+      const pctx = pc.getContext("2d");
+      pctx.fillStyle = "#FBF8F3";
+      pctx.fillRect(0, 0, 1080, 1350);
+
+      // Нежная верхняя дуга-плашка
+      pctx.fillStyle = "#F7E4E7";
+      pctx.beginPath();
+      pctx.roundRect(60, 56, 960, 1238, [480, 480, 42, 42]);
+      pctx.fill();
+      pctx.strokeStyle = "#E2CFC9";
+      pctx.lineWidth = 3;
+      pctx.stroke();
+
+      // Внутренняя светлая карточка
+      pctx.fillStyle = "#FBF8F3";
+      pctx.beginPath();
+      pctx.roundRect(96, 92, 888, 1166, [444, 444, 30, 30]);
+      pctx.fill();
+
+      const pLogo = await svgStringToImage(getMonogramSVG("#6A826B", "#D98E96", "oval"));
+      pctx.drawImage(pLogo, 405, 128, 270, 270);
+
+      pctx.textAlign = "center";
+      pctx.fillStyle = "#362A26";
+      pctx.font = "600 66px 'Cormorant Garamond', Georgia, serif";
+      pctx.fillText("MIEL & BLOOM", 540, 456);
+
+      pctx.fillStyle = "#B96B74";
+      pctx.font = "400 54px 'Great Vibes', cursive";
+      pctx.fillText("Цветы, которые остаются с вами", 540, 524);
+
+      pctx.fillStyle = "#6A826B";
+      pctx.font = "700 21px 'Manrope', sans-serif";
+      pctx.fillText("МАСТЕРСКАЯ МАРГАРИТЫ · РУЧНАЯ РАБОТА", 540, 574);
+
+      // Разделитель
+      pctx.strokeStyle = "#E8DDD2";
+      pctx.lineWidth = 2;
+      pctx.beginPath(); pctx.moveTo(240, 608); pctx.lineTo(840, 608); pctx.stroke();
+
+      // Список предложений
+      const points = [
+        "✦ Мыльные букеты в кашпо, домиках и коробках",
+        "✦ Натуральные стабилизированные цветы (до 5 лет)",
+        "✦ Праздничные наборы и комплименты от 350 ₽",
+        "✦ Подарочная упаковка и открытка уже в цене",
+        "✦ В наличии в 1 экземпляре — забирайте сразу!"
+      ];
+      pctx.textAlign = "left";
+      pctx.fillStyle = "#362A26";
+      pctx.font = "500 28px 'Manrope', sans-serif";
+      points.forEach((line, idx) => {
+        pctx.fillText(line, 165, 678 + idx * 58);
+      });
+
+      // Нижний блок с QR и контактами
+      pctx.fillStyle = "#F3ECE3";
+      pctx.beginPath();
+      pctx.roundRect(140, 978, 800, 240, 26);
+      pctx.fill();
+
+      pctx.fillStyle = "#FFFFFF";
+      pctx.beginPath();
+      pctx.roundRect(168, 1004, 188, 188, 18);
+      pctx.fill();
+      drawQrOnCanvas(pctx, url, 184, 1020, 156, "#362A26");
+
+      pctx.fillStyle = "#362A26";
+      pctx.font = "700 26px 'Manrope', sans-serif";
+      pctx.fillText("Смотрите работы в наличии", 390, 1052);
+      pctx.fillStyle = "#6A826B";
+      pctx.font = "600 22px 'Manrope', sans-serif";
+      pctx.fillText("Наведите камеру на QR-код", 390, 1088);
+
+      pctx.fillStyle = "#362A26";
+      pctx.font = "600 23px 'Manrope', sans-serif";
+      pctx.fillText("TG: " + tg + "  ·  WA: " + phone, 390, 1138);
+      pctx.fillStyle = "#7A6B65";
+      pctx.font = "500 21px 'Manrope', sans-serif";
+      pctx.fillText(city, 390, 1174);
+    }
+
+    window.downloadCanvas = function (id, filename) {
+      const canvas = document.getElementById(id);
+      triggerDownload(canvas.toDataURL("image/png"), filename);
+    };
+
+    // --- Пакетный водяной знак на фото ---
+    let uploadedImages = [];
+    const wmFileInput = document.getElementById("wmFileInput");
+
+    async function renderWatermarkedPreviews() {
+      const wrap = document.getElementById("wmCanvasWrap");
+      const dlAllBtn = document.getElementById("wmDownloadAllBtn");
+      if (!uploadedImages.length) return;
+
+      await (document.fonts ? document.fonts.ready : Promise.resolve());
+      const layout = document.getElementById("wmLayout").value;
+      const color = document.getElementById("wmColor").value;
+      const alpha = Number(document.getElementById("wmOpacity").value) / 100;
+      const labelText = document.getElementById("wmLabelText").value.trim() || "Miel & Bloom";
+      document.getElementById("wmOpacityVal").textContent = Math.round(alpha * 100) + "%";
+
+      const logoImg = await svgStringToImage(getMonogramSVG(color, color, "oval"));
+      wrap.innerHTML = `<div class="wm-gallery" id="wmGallery"></div>`;
+      const gallery = document.getElementById("wmGallery");
+      dlAllBtn.style.display = "inline-flex";
+
+      uploadedImages.forEach((fileObj, idx) => {
+        const card = document.createElement("div");
+        card.className = "wm-item";
+        const canvas = document.createElement("canvas");
+        const w = fileObj.img.width;
+        const h = fileObj.img.height;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(fileObj.img, 0, 0, w, h);
+
+        const baseSize = Math.min(w, h);
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+
+        if (layout === "corner") {
+          ctx.globalAlpha = alpha;
+          const logoSz = baseSize * 0.16;
+          const x = w - logoSz - baseSize * 0.04;
+          const y = h - logoSz - baseSize * 0.08;
+          ctx.drawImage(logoImg, x, y, logoSz, logoSz);
+          ctx.font = `600 ${Math.round(baseSize * 0.028)}px 'Manrope', sans-serif`;
+          ctx.fillText(labelText, x + logoSz / 2, y + logoSz + baseSize * 0.032);
+        } else if (layout === "center") {
+          ctx.globalAlpha = alpha;
+          const logoSz = baseSize * 0.28;
+          const x = (w - logoSz) / 2;
+          const y = h * 0.62 - logoSz / 2;
+          ctx.drawImage(logoImg, x, y, logoSz, logoSz);
+          ctx.font = `600 ${Math.round(baseSize * 0.038)}px 'Cormorant Garamond', serif`;
+          ctx.fillText(labelText, w / 2, y + logoSz + baseSize * 0.042);
+        } else if (layout === "double") {
+          // Узор по диагонали
+          ctx.globalAlpha = Math.max(0.1, alpha * 0.42);
+          ctx.font = `600 ${Math.round(baseSize * 0.034)}px 'Cormorant Garamond', serif`;
+          ctx.translate(w / 2, h / 2);
+          ctx.rotate(-0.45);
+          for (let py = -h; py < h; py += baseSize * 0.28) {
+            for (let px = -w; px < w; px += baseSize * 0.55) {
+              ctx.fillText("Miel & Bloom", px, py);
+            }
+          }
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          // И четкий вензель в угол
+          ctx.globalAlpha = Math.min(0.88, alpha + 0.15);
+          const logoSz = baseSize * 0.15;
+          const x = w - logoSz - baseSize * 0.04;
+          const y = h - logoSz - baseSize * 0.07;
+          ctx.drawImage(logoImg, x, y, logoSz, logoSz);
+          ctx.font = `600 ${Math.round(baseSize * 0.025)}px 'Manrope', sans-serif`;
+          ctx.fillText(labelText, x + logoSz / 2, y + logoSz + baseSize * 0.03);
+        }
+        ctx.restore();
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "btn btn-soft";
+        dlBtn.type = "button";
+        dlBtn.textContent = "⬇ Скачать JPG";
+        dlBtn.onclick = () => triggerDownload(canvas.toDataURL("image/jpeg", 0.93), `mb-${fileObj.name}`);
+
+        card.appendChild(canvas);
+        card.appendChild(dlBtn);
+        gallery.appendChild(card);
+        fileObj.canvas = canvas;
+      });
+    }
+
+    wmFileInput.addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      uploadedImages = [];
+      let loaded = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedImages.push({ name: file.name.replace(/\.[^.]+$/, "") + ".jpg", img });
+            loaded++;
+            if (loaded === files.length) renderWatermarkedPreviews();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    ["wmLayout", "wmColor", "wmOpacity", "wmLabelText"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderWatermarkedPreviews);
+    });
+
+    document.getElementById("wmDownloadAllBtn").addEventListener("click", () => {
+      uploadedImages.forEach((f, idx) => {
+        if (f.canvas) {
+          setTimeout(() => triggerDownload(f.canvas.toDataURL("image/jpeg", 0.93), `mb-${f.name}`), idx * 250);
+        }
+      });
+    });
+
+    // --- Переключение вкладок и печать ---
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    window.printSection = function (sectionId) {
+      document.querySelectorAll(".print-sheet").forEach(s => s.classList.remove("print-target"));
+      document.getElementById(sectionId).classList.add("print-target");
+      window.print();
+    };
+
+    // Первый запуск
+    syncAllBrandData();
+  </script>
+</body>
+</html>
