@@ -284,8 +284,8 @@ window.CATALOG_ITEMS = [
     "size": "XS",
     "category": "cashpot",
     "categoryLabel": "В кашпо и декоре",
-    "stock": 0,
-    "inStock": false,
+    "stock": 2,
+    "inStock": true,
     "isNew": false,
     "occasion": [
       "teacher",
