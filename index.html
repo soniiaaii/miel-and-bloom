@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Miel &amp; Bloom — Мастерская Маргариты | Мыльные и стабилизированные букеты (Стерлитамак и Россия)</title>
   <meta name="description" content="Авторские мыльные букеты, стабилизированные цветы и интерьерные композиции в кашпо. Самовывоз в Стерлитамаке (р-н Сода) и бережная доставка по всей России (СДЭК, Яндекс Доставка). Упаковка и открытка уже в цене." />
-  <meta name="keywords" content="мыльные букеты Стерлитамак, купить мыльный букет с доставкой по России, стабилизированные цветы, подарки ручной работы в кашпо, Miel and Bloom" />
+  <meta name="keywords" content="мыльные букеты Стерлитамак, купить мыльный букет с доставкой по России, стабилизированные цветы, подарки ручной работы в кашпо, уход за мыльным букетом, Miel and Bloom" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Miel &amp; Bloom — Цветы, которые остаются с вами" />
@@ -41,6 +41,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Как правильно ухаживать за мыльными и стабилизированными букетами?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Мыльные и стабилизированные композиции не нужно поливать и опрыскивать. Главное — не ставить их под прямые солнечные лучи (чтобы не выгорели оттенки), вплотную к горячим батареям и в очень сырые места (например, на край мокрой ванны). Пыль аккуратно сдувается холодным потоком фена раз в пару месяцев. При таком уходе красота и аромат сохраняются до 3–5 лет."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Отправляете ли вы букеты в другие города России и какие гарантии?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -61,14 +69,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Да! Каждый бутон отлит из качественной косметической мыльной основы. Композиция может годами украшать интерьер как ароматный декор, а лепестки при желании можно использовать для мытья рук или теплой ванны."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Где забирать заказ в Стерлитамаке?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Самовывоз возможен бесплатно в районе Сода (Краснознаменский) по предварительному согласованию. Также отправляем заказы по всему Стерлитамаку курьером Яндекс Доставки."
             }
           }
         ]
@@ -1012,7 +1012,7 @@
         <a href="#quiz">Подбор подарка</a>
         <a href="#compare">Почему не живые?</a>
         <a href="#contact-master">Свой заказ</a>
-        <a href="#delivery">Доставка по РФ и FAQ</a>
+        <a href="#delivery">Доставка и уход</a>
       </nav>
 
       <div class="header-actions">
@@ -1156,6 +1156,7 @@
             <div class="quiz-options" data-quiz-group="mood">
               <button class="quiz-opt active" data-val="all" type="button">Неважно, главное — красиво</button>
               <button class="quiz-opt" data-val="cashpot" type="button">Уютное для интерьера (домики, кашпо)</button>
+              <button class="quiz-opt" data-val="boxes" type="button">Шляпные коробки и корзины</button>
               <button class="quiz-opt" data-val="stabilized" type="button">Натуральные стабилизированные цветы</button>
               <button class="quiz-opt" data-val="gifts" type="button">Праздничный набор / зимний декор</button>
             </div>
@@ -1284,9 +1285,13 @@
       </div>
 
       <div class="delivery-card">
-        <div class="eyebrow">✦ Частые вопросы</div>
+        <div class="eyebrow">✦ Частые вопросы и уход</div>
         <h3>Всё, что важно знать</h3>
         <details class="faq-item" open>
+          <summary>Как ухаживать за мыльным букетом и композицией?</summary>
+          <p>Не поливайте и не опрыскивайте водой. Главное правило — держите подальше от прямых солнечных лучей (чтобы не выгорали нежные оттенки), горячих батарей и высокой влажности (не ставьте на край сырой ванны). Пыль аккуратно сдувается холодным воздухом фена раз в 1–2 месяца. Так композиция простоит 3–5 лет!</p>
+        </details>
+        <details class="faq-item">
           <summary>Отправляете в другие города? Доедет ли целым?</summary>
           <p>Да, отправляем по всей России через СДЭК и Яндекс Доставку (от ~160–250 ₽ в зависимости от города). Букет фиксируется в коробке, плотно обкладывается защитной пленкой и наполнителем, а мы снимаем видео упаковки одним кадром и страхуем груз.</p>
         </details>
@@ -1430,6 +1435,28 @@
 
       const quizState = { who: "all", mood: "all", budget: "all" };
 
+      // Авто-очистка контактов от @, +, пробелов и 8-ки в начале телефона
+      const cleanTg = String(cfg.telegramUsername || "").trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//i, "");
+      let cleanWa = String(cfg.whatsappNumber || "").replace(/\D/g, "");
+      if (cleanWa.length === 11 && cleanWa.startsWith("8")) {
+        cleanWa = "7" + cleanWa.slice(1);
+      }
+
+      const tgBase = `https://t.me/${cleanTg}`;
+      const waBase = `https://wa.me/${cleanWa}`;
+      document.getElementById("directTgBtn").href = tgBase;
+      document.getElementById("directWaBtn").href = waBase;
+
+      const footerLinks = document.getElementById("footerLinks");
+      const linkList = [
+        cleanTg ? { label: "Telegram", url: tgBase } : null,
+        cleanWa ? { label: "WhatsApp", url: waBase } : null,
+        cfg.vkUrl ? { label: "ВКонтакте", url: cfg.vkUrl } : null,
+        cfg.avitoUrl ? { label: "Профиль Авито", url: cfg.avitoUrl } : null,
+        cfg.pinterestUrl ? { label: "Pinterest", url: cfg.pinterestUrl } : null
+      ].filter(Boolean);
+      footerLinks.innerHTML = linkList.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`).join("");
+
       function getStock(item) {
         if (!item) return 0;
         if (typeof item.stock === "number" && !Number.isNaN(item.stock)) {
@@ -1459,7 +1486,6 @@
         }).filter(Boolean);
       }
 
-      // Автоматически подставляем в арку Hero актуальный букет из наличия (чтобы не было "призрака" при удалении)
       function syncHeroFeatured() {
         const preferred = items.find(i => i.id === 102 && getStock(i) > 0);
         const firstInStock = items.find(i => getStock(i) > 0);
@@ -1483,21 +1509,6 @@
 
         document.getElementById("heroVisual").onclick = () => openPreviewModal(heroItem.id);
       }
-
-      const tgBase = `https://t.me/${cfg.telegramUsername || ""}`;
-      const waBase = `https://wa.me/${cfg.whatsappNumber || ""}`;
-      document.getElementById("directTgBtn").href = tgBase;
-      document.getElementById("directWaBtn").href = waBase;
-
-      const footerLinks = document.getElementById("footerLinks");
-      const linkList = [
-        cfg.telegramUsername ? { label: "Telegram", url: tgBase } : null,
-        cfg.whatsappNumber ? { label: "WhatsApp", url: waBase } : null,
-        cfg.vkUrl ? { label: "ВКонтакте", url: cfg.vkUrl } : null,
-        cfg.avitoUrl ? { label: "Профиль Авито", url: cfg.avitoUrl } : null,
-        cfg.pinterestUrl ? { label: "Pinterest", url: cfg.pinterestUrl } : null
-      ].filter(Boolean);
-      footerLinks.innerHTML = linkList.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`).join("");
 
       function createCardHTML(item) {
         const stock = getStock(item);
@@ -1736,6 +1747,13 @@
         if (e.target.id === "previewModal") e.target.classList.remove("open");
       });
 
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          document.getElementById("previewModal").classList.remove("open");
+          document.getElementById("cartDrawer").classList.remove("open");
+        }
+      });
+
       document.body.addEventListener("click", e => {
         if (e.target.id === "resetAllFiltersBtn") {
           activeCategory = "all";
@@ -1756,7 +1774,6 @@
         }
       });
 
-      // Поле города появляется только при выборе доставки по России
       const deliverySelect = document.getElementById("deliveryType");
       const cityWrap = document.getElementById("cityAddressWrap");
       deliverySelect.addEventListener("change", () => {
@@ -1887,7 +1904,6 @@
       renderQuiz();
     };
 
-    // Подгружаем свежий catalog.js без кэша браузера
     (function loadFreshCatalog() {
       const s = document.createElement("script");
       s.src = "catalog.js?v=" + Date.now();

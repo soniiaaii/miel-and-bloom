@@ -120,12 +120,7 @@
       object-fit: cover;
     }
 
-    /* Выбор 1 штука или несколько штук */
-    .stock-mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .stock-mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stock-mode-card {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -143,10 +138,7 @@
       margin: 0;
     }
     .stock-mode-card input { width: auto; accent-color: var(--rose); }
-    .stock-mode-card.active {
-      background: var(--rose-soft);
-      border-color: var(--rose);
-    }
+    .stock-mode-card.active { background: var(--rose-soft); border-color: var(--rose); }
 
     .occasions-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
     .occ-chip {
@@ -307,7 +299,6 @@
           </div>
         </div>
 
-        <!-- Выбор: 1 штука (уникальный букет) или несколько (наборы/фигурки) -->
         <div class="field">
           <label>Количество в наличии</label>
           <div class="stock-mode-grid">
@@ -384,7 +375,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
           <div>
             <h2 style="margin-bottom:2px;">Текущие товары и остатки (<span id="itemsCount">0</span>)</h2>
-            <p class="hint">Убавляйте остаток (купили 1 из наборов — минус, стало 0 — скрыт, или удалите совсем) и жмите «Сохранить изменения»</p>
+            <p class="hint">Меняйте количество или удаляйте проданное, затем жмите «Сохранить изменения»</p>
           </div>
           <button class="btn btn-primary" id="saveAllChangesBtn" type="button">Сохранить изменения</button>
         </div>
@@ -401,8 +392,16 @@
       let currentCatalog = [];
       let catalogHeaderPart = "";
       let compressedImageBase64 = "";
-      let hasUnsavedChanges = false;
       const tempPreviews = {};
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
 
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
@@ -426,7 +425,6 @@
       }
 
       function markDirty() {
-        hasUnsavedChanges = true;
         const btn = document.getElementById("saveAllChangesBtn");
         btn.classList.add("btn-save-alert");
         btn.textContent = "Сохранить изменения ●";
@@ -434,7 +432,6 @@
       }
 
       function clearDirty() {
-        hasUnsavedChanges = false;
         const btn = document.getElementById("saveAllChangesBtn");
         btn.classList.remove("btn-save-alert");
         btn.textContent = "Сохранить изменения";
@@ -458,7 +455,9 @@
         };
         if (body) opts.body = JSON.stringify(body);
         const res = await fetch(url, opts);
-        const data = await res.json();
+        const text = await res.text();
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (_) {}
         if (!res.ok) throw new Error(data.message || `Ошибка GitHub (${res.status})`);
         return data;
       }
@@ -498,19 +497,25 @@
         });
       }
 
+      function getBadgeMeta(stock) {
+        return {
+          cls: stock > 0 ? "in-stock" : "out-stock",
+          text: stock === 0 ? "Закончился (0)" : (stock === 1 ? "1 шт. (уник.)" : `${stock} шт.`)
+        };
+      }
+
       function renderItemsList() {
         document.getElementById("itemsCount").textContent = currentCatalog.length;
         const list = document.getElementById("itemsList");
         list.innerHTML = currentCatalog.map((item, idx) => {
           const thumbSrc = tempPreviews[item.id] || item.image;
-          const badgeClass = item.stock > 0 ? "in-stock" : "out-stock";
-          const badgeText = item.stock === 0 ? "Закончился (0)" : (item.stock === 1 ? "1 шт. (уник.)" : `${item.stock} шт.`);
+          const badge = getBadgeMeta(item.stock);
           return `
             <div class="item-row">
-              <img class="item-thumb" src="${thumbSrc}" alt="" onerror="this.style.opacity='0.3'" />
+              <img class="item-thumb" src="${escapeHtml(thumbSrc)}" alt="" onerror="this.style.opacity='0.3'" />
               <div>
-                <strong>${item.title}</strong>
-                <div class="hint">${item.categoryLabel} · Размер ${item.size} · <span class="stock-badge ${badgeClass}">${badgeText}</span></div>
+                <strong>${escapeHtml(item.title)}</strong>
+                <div class="hint">${escapeHtml(item.categoryLabel)} · Размер ${escapeHtml(item.size)} · <span id="stockBadge-${idx}" class="stock-badge ${badge.cls}">${badge.text}</span></div>
               </div>
               <div class="item-controls">
                 <input class="mini-price" type="number" value="${item.price}" data-edit-price="${idx}" title="Цена в ₽" />
@@ -529,7 +534,6 @@
         }).join("");
       }
 
-      // Переключатель 1 шт. / несколько шт. в форме добавления
       document.querySelectorAll('input[name="stockMode"]').forEach(radio => {
         radio.addEventListener("change", e => {
           const isMulti = e.target.value === "multi";
@@ -539,13 +543,15 @@
         });
       });
 
-      // Сжатие фото перед загрузкой
       document.getElementById("newPhotoInput").addEventListener("change", e => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
           const img = new Image();
+          img.onerror = () => {
+            setStatus("publishStatus", "err", "Не удалось открыть этот формат фото. Выберите JPG или PNG (или сделайте фото прямо с телефона).");
+          };
           img.onload = () => {
             const maxDim = 1200;
             let w = img.width, h = img.height;
@@ -562,6 +568,7 @@
             prev.src = dataUrl;
             prev.style.display = "block";
             document.getElementById("photoLabelText").textContent = "Фото готово и сжато ✓ (нажмите, чтобы заменить)";
+            setStatus("publishStatus", "", "");
           };
           img.src = ev.target.result;
         };
@@ -619,7 +626,7 @@
         btn.disabled = true;
 
         try {
-          const filename = `images/${slugifyRu(title)}-${Date.now().toString().slice(-5)}.jpg`;
+          const filename = `images/${slugifyRu(title)}-${Date.now()}.jpg`;
           setStatus("publishStatus", "wait", "1/2 Загружаем фото на GitHub...");
           await ghRequest(filename, "PUT", {
             message: `Add photo ${filename}`,
@@ -676,6 +683,12 @@
           const val = Math.max(0, Math.floor(Number(e.target.value) || 0));
           currentCatalog[idx].stock = val;
           currentCatalog[idx].inStock = val > 0;
+          const badgeEl = document.getElementById(`stockBadge-${idx}`);
+          if (badgeEl) {
+            const b = getBadgeMeta(val);
+            badgeEl.className = "stock-badge " + b.cls;
+            badgeEl.textContent = b.text;
+          }
           markDirty();
         }
       });
