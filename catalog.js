@@ -129,16 +129,16 @@ window.CATALOG_ITEMS = [
     "id": 105,
     "title": "Букет пионовидных роз «Maison des Fleurs»",
     "price": 1300,
-    "size": "XS",
+    "size": "M",
     "category": "boxes",
     "categoryLabel": "Шляпные коробки",
     "stock": 1,
     "inStock": true,
     "isNew": false,
     "occasion": [
-      "friend",
       "mom",
       "love",
+      "friend",
       "teacher"
     ],
     "material": "Мыльные пионовидные розы, гипсофила, коробка",
