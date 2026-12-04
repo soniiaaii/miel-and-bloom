@@ -16,6 +16,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Контроль 5-минутной стартовой анимации ДО отрисовки страницы (без мерцания) -->
+  <script>
+    (function () {
+      try {
+        var FIVE_MIN = 5 * 60 * 1000;
+        var ONE_DAY = 24 * 60 * 60 * 1000;
+        var now = Date.now();
+        var started = Number(localStorage.getItem("mb_intro_started_at") || 0);
+        if (!started || (now - started > ONE_DAY)) {
+          started = now;
+          localStorage.setItem("mb_intro_started_at", String(started));
+        }
+        var elapsed = now - started;
+        if (elapsed >= FIVE_MIN) {
+          document.documentElement.classList.add("calm-mode");
+        } else {
+          document.documentElement.classList.add("intro-active");
+          setTimeout(function () {
+            document.documentElement.classList.remove("intro-active");
+            document.documentElement.classList.add("calm-mode");
+            document.querySelectorAll(".reveal-block, .card-reveal").forEach(function (el) {
+              el.classList.add("is-visible");
+              el.classList.remove("card-reveal");
+            });
+          }, FIVE_MIN - elapsed);
+        }
+      } catch (e) {
+        document.documentElement.classList.add("calm-mode");
+      }
+    })();
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -115,6 +147,84 @@
     a { color: inherit; text-decoration: none; }
 
     section, #contact-master { scroll-margin-top: 86px; }
+
+    /* ---- Мягкие Pinterest-анимации при первом визите (до 5 минут) ---- */
+    @keyframes silkUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes archUnveil {
+      from { opacity: 0; transform: scale(0.95) translateY(14px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes stampSettle {
+      from { opacity: 0; transform: scale(0.86) rotate(-4deg); }
+      to   { opacity: 1; transform: scale(1) rotate(10deg); }
+    }
+    @keyframes floatBreath {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
+    }
+    @keyframes stampBreath {
+      0%, 100% { transform: rotate(10deg) translateY(0px); }
+      50%      { transform: rotate(12deg) translateY(-3px); }
+    }
+
+    html.intro-active .hero-anim {
+      opacity: 0;
+      animation: silkUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    html.intro-active .hero-anim-1 { animation-delay: 0.05s; }
+    html.intro-active .hero-anim-2 { animation-delay: 0.16s; }
+    html.intro-active .hero-anim-3 { animation-delay: 0.27s; }
+    html.intro-active .hero-anim-4 { animation-delay: 0.37s; }
+    html.intro-active .hero-anim-5 { animation-delay: 0.47s; }
+
+    html.intro-active .hero-visual {
+      opacity: 0;
+      animation: archUnveil 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    html.intro-active .hero-float-card {
+      animation: floatBreath 5.5s ease-in-out 1.1s infinite;
+    }
+    html.intro-active .stamp-circle {
+      opacity: 0;
+      animation:
+        stampSettle 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards,
+        stampBreath 7s ease-in-out 1.3s infinite;
+    }
+
+    html.intro-active .reveal-block {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.intro-active .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html.intro-active .product-card.card-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease;
+    }
+    html.intro-active .product-card.card-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-anim, .hero-visual, .hero-float-card, .stamp-circle, .reveal-block, .product-card {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
 
     .container {
       width: 100%;
@@ -294,7 +404,8 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow-soft);
     }
-    .hero-arch img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-arch img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .hero-visual:hover .hero-arch img { transform: scale(1.03); }
     .hero-float-card {
       position: absolute;
       bottom: 22px;
@@ -846,13 +957,8 @@
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
-    .cart-item.is-unavailable {
-      opacity: 0.85;
-    }
-    .cart-item.is-unavailable strong {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
+    .cart-item.is-unavailable { opacity: 0.85; }
+    .cart-item.is-unavailable strong { text-decoration: line-through; color: var(--text-muted); }
     .cart-item-info strong { display: block; font-size: 14px; }
     .cart-item-info span { font-size: 12px; color: var(--text-muted); display: block; }
     .cart-stock-hint { font-size: 11px; color: var(--sage); font-weight: 600; margin-top: 2px; }
@@ -876,11 +982,7 @@
       font-weight: 700;
       color: var(--text);
     }
-    .qty-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-      background: var(--bg-soft);
-    }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; background: var(--bg-soft); }
     .order-form { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
     .order-form input, .order-form select, .order-form textarea {
       width: 100%;
@@ -1066,16 +1168,16 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">✦ Стерлитамак и доставка по России</div>
-        <h1>Цветы и подарки, которые <em>остаются с вами</em></h1>
-        <p class="hero-lead">
+        <div class="eyebrow hero-anim hero-anim-1">✦ Стерлитамак и доставка по России</div>
+        <h1 class="hero-anim hero-anim-2">Цветы и подарки, которые <em>остаются с вами</em></h1>
+        <p class="hero-lead hero-anim hero-anim-3">
           Мыльные букеты, стабилизированные цветы и уютные интерьерные композиции в гипсовых кашпо, коробках и саночках. Всё, что вы видите в каталоге — <strong>уже готово</strong>: выбирайте глазами и заказывайте с доставкой в ваш город.
         </p>
-        <div class="hero-cta">
+        <div class="hero-cta hero-anim hero-anim-4">
           <a href="#catalog" class="btn btn-primary">Смотреть работы в наличии</a>
           <a href="#quiz" class="btn btn-secondary">Подобрать подарок за 30 сек</a>
         </div>
-        <div class="hero-trust">
+        <div class="hero-trust hero-anim hero-anim-5">
           <div class="trust-item">
             <strong>От 350 ₽ до 2 000 ₽</strong>
             <span>От милых комплиментов до эффектных коробок</span>
@@ -1113,7 +1215,7 @@
 
   <section id="catalog">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal-block">
         <div>
           <div class="eyebrow">✦ Живая витрина</div>
           <h2>Работы, которые ждут <em>именно вас</em></h2>
@@ -1123,7 +1225,7 @@
         </p>
       </div>
 
-      <div class="size-strip">
+      <div class="size-strip reveal-block">
         <div class="size-strip-top">
           <span>Шпаргалка по размерам (нажмите, чтобы отфильтровать):</span>
           <div>
@@ -1173,7 +1275,7 @@
 
   <section id="quiz" class="quiz-section">
     <div class="container">
-      <div class="quiz-box">
+      <div class="quiz-box reveal-block">
         <div class="eyebrow">✦ Подборщик за 30 секунд</div>
         <h2>Не знаете, что выбрать? <em>Поможем прямо сейчас</em></h2>
         <p class="section-sub">Отметьте параметры — покажем самые подходящие работы из наличия.</p>
@@ -1228,14 +1330,14 @@
 
   <section id="compare">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal-block">
         <div>
           <div class="eyebrow">✦ Честное сравнение</div>
           <h2>Почему выбирают <em>Miel &amp; Bloom</em> вместо живых цветов</h2>
         </div>
       </div>
 
-      <div class="compare-wrap">
+      <div class="compare-wrap reveal-block">
         <table>
           <thead>
             <tr>
@@ -1278,7 +1380,7 @@
 
   <section id="about">
     <div class="container story-grid">
-      <div class="story-card">
+      <div class="story-card reveal-block">
         <div class="eyebrow">✦ О мастере и составе</div>
         <h2>Мастерская Маргариты <em>(Стерлитамак → вся Россия)</em></h2>
         <p style="color: var(--text-muted); margin-top: 12px;">
@@ -1293,7 +1395,7 @@
         </div>
       </div>
 
-      <div id="contact-master">
+      <div id="contact-master" class="reveal-block">
         <div class="eyebrow">✦ Хотите по-своему?</div>
         <h2>Нужно несколько наборов или <em>особое пожелание?</em></h2>
         <p style="color: var(--text-muted); margin-bottom: 22px;">
@@ -1309,7 +1411,7 @@
 
   <section id="delivery">
     <div class="container info-grid">
-      <div class="delivery-card">
+      <div class="delivery-card reveal-block">
         <div class="eyebrow">✦ Стерлитамак и вся Россия</div>
         <h3>Доставка, оплата и гарантии</h3>
         <ul class="delivery-list">
@@ -1323,7 +1425,7 @@
         </div>
       </div>
 
-      <div class="delivery-card">
+      <div class="delivery-card reveal-block">
         <div class="eyebrow">✦ Частые вопросы и уход</div>
         <h3>Всё, что важно знать</h3>
         <details class="faq-item" open>
@@ -1478,6 +1580,7 @@
       let toastTimer = null;
       let lastCatalogSync = Date.now();
       let isRefreshingCatalog = false;
+      let initialCardsAnimated = false;
 
       const quizState = { who: "all", mood: "all", budget: "all" };
 
@@ -1502,6 +1605,39 @@
       ].filter(Boolean);
       footerLinks.innerHTML = linkList.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`).join("");
 
+      function isIntroActive() {
+        return document.documentElement.classList.contains("intro-active");
+      }
+
+      function setupScrollReveals(rootSelector) {
+        if (!isIntroActive()) return;
+        const targets = document.querySelectorAll(rootSelector || ".reveal-block");
+        if (!("IntersectionObserver" in window)) {
+          targets.forEach(el => {
+            el.classList.add("is-visible");
+            el.classList.remove("card-reveal");
+          });
+          return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.classList.add("is-visible");
+              obs.unobserve(el);
+              if (el.classList.contains("card-reveal")) {
+                setTimeout(() => {
+                  el.style.transitionDelay = "";
+                  el.classList.remove("card-reveal", "is-visible");
+                }, 850);
+              }
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+        targets.forEach(el => obs.observe(el));
+      }
+
       function getStock(item) {
         if (!item) return 0;
         if (typeof item.stock === "number" && !Number.isNaN(item.stock)) {
@@ -1522,7 +1658,6 @@
         toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
       }
 
-      // Не удаляем молча проданный товар из корзины, а помечаем его как недоступный для прозрачности!
       function syncCartWithStock() {
         cart = cart.map(entry => {
           const product = items.find(i => i.id === entry.id);
@@ -1618,7 +1753,7 @@
         document.getElementById("heroVisual").onclick = () => openPreviewModal(heroItem.id);
       }
 
-      function createCardHTML(item) {
+      function createCardHTML(item, idx = 0, useReveal = false) {
         const stock = getStock(item);
         const cartEntry = cart.find(c => c.id === item.id && !c.unavailable);
         const inCartQty = cartEntry ? cartEntry.qty : 0;
@@ -1646,8 +1781,12 @@
           isDisabled = false;
         }
 
+        const revealAttr = useReveal
+          ? `card-reveal" style="transition-delay:${(idx % 3) * 70}ms`
+          : "";
+
         return `
-          <article class="product-card">
+          <article class="product-card ${revealAttr}">
             <div class="product-media" data-preview-id="${item.id}">
               <img src="${escapeHtml(item.image)}"
                    alt="${escapeHtml(item.title)} — ${escapeHtml(cfg.brandName)} ${escapeHtml(cfg.city)}"
@@ -1699,7 +1838,13 @@
           </div>`;
           return;
         }
-        grid.innerHTML = filtered.map(createCardHTML).join("");
+
+        const shouldAnimateCards = isIntroActive() && !initialCardsAnimated;
+        grid.innerHTML = filtered.map((item, idx) => createCardHTML(item, idx, shouldAnimateCards)).join("");
+        if (shouldAnimateCards) {
+          initialCardsAnimated = true;
+          setupScrollReveals("#catalogGrid .card-reveal");
+        }
       }
 
       function renderQuiz() {
@@ -1717,10 +1862,10 @@
 
         if (!matched.length) {
           summary.textContent = "Точного совпадения нет — посмотрите популярные работы или напишите мастеру:";
-          quizGrid.innerHTML = items.filter(i => getStock(i) > 0).slice(0, 3).map(createCardHTML).join("");
+          quizGrid.innerHTML = items.filter(i => getStock(i) > 0).slice(0, 3).map((item, idx) => createCardHTML(item, idx, false)).join("");
         } else {
           summary.textContent = `Подобрали для вас (${matched.length} варианта):`;
-          quizGrid.innerHTML = matched.map(createCardHTML).join("");
+          quizGrid.innerHTML = matched.map((item, idx) => createCardHTML(item, idx, false)).join("");
         }
       }
 
@@ -1881,7 +2026,6 @@
         }
       });
 
-      // Автоматически обновляем наличие, когда покупатель возвращается во вкладку
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && Date.now() - lastCatalogSync > 15000) {
           refreshCatalogData(() => {
@@ -2093,6 +2237,7 @@
         });
       });
 
+      setupScrollReveals(".reveal-block");
       syncCartWithStock();
       syncHeroFeatured();
       saveCart();
