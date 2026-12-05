@@ -85,7 +85,7 @@ window.CATALOG_ITEMS = [
     ],
     "material": "Мыльные цветы, гипсовое кашпо-домик",
     "description": "Тёплый солнечный домик, который приносит весну в любую комнату. Идеальный подарок на новоселье, день рождения или просто для настроения.",
-    "image": "images/domik-romashki.jpg"
+    "image": "images/kashpo-domik-s-romashkami-i-gerb-1796492424753.jpg"
   },
   {
     "id": 103,
