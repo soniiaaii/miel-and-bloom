@@ -84,12 +84,7 @@
       color: var(--text);
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 24px 0;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
     .tab-btn {
       padding: 10px 18px;
       border-radius: 999px;
@@ -177,11 +172,7 @@
     .swatch-info strong { display: block; font-size: 12px; }
     .swatch-info span { color: var(--muted); font-size: 11px; }
 
-    .packaging-preview {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
+    .packaging-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .ribbon-box {
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -202,12 +193,7 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.08);
     }
 
-    .wm-grid {
-      display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
+    .wm-grid { display: grid; grid-template-columns: 330px 1fr; gap: 24px; align-items: start; }
     .wm-controls { display: flex; flex-direction: column; gap: 14px; }
     .wm-canvas-wrap {
       background: var(--soft);
@@ -221,12 +207,7 @@
       justify-content: center;
       gap: 14px;
     }
-    .wm-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-      width: 100%;
-    }
+    .wm-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; width: 100%; }
     .wm-item {
       background: #FFF;
       border: 1px solid var(--border);
@@ -234,19 +215,9 @@
       padding: 10px;
       text-align: center;
     }
-    .wm-item canvas {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      margin-bottom: 8px;
-    }
+    .wm-item canvas { width: 100%; height: auto; border-radius: 10px; margin-bottom: 8px; }
 
-    .social-exports {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
+    .social-exports { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
     .preview-canvas {
       width: 100%;
       max-width: 420px;
@@ -254,6 +225,31 @@
       border: 1px solid var(--border);
       box-shadow: 0 12px 30px rgba(0,0,0,0.08);
       margin-bottom: 12px;
+    }
+    .wide-canvas {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .menu-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-tile canvas {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     .print-sheet {
@@ -434,7 +430,7 @@
     }
 
     @media (max-width: 860px) {
-      .settings-grid, .brand-grid, .palette-row, .wm-grid, .social-exports, .packaging-preview {
+      .settings-grid, .brand-grid, .palette-row, .wm-grid, .social-exports, .packaging-preview, .menu-grid {
         grid-template-columns: 1fr;
       }
       .stickers-grid { grid-template-columns: repeat(2, 50mm); }
@@ -449,7 +445,7 @@
         <div id="headerLogoSlot" style="width:44px; height:44px;"></div>
         <div>
           <h1 style="font-size:1.55rem; line-height:1.1;">Miel &amp; Bloom · Бренд-студия</h1>
-          <span style="font-size:12px; color:var(--muted);">Вензель MM, ленты, водяные знаки, QR-визитки, открытки и макеты печати</span>
+          <span style="font-size:12px; color:var(--muted);">Вензель MM, обложки ВК, ленты, водяные знаки, QR-визитки и печать</span>
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -462,8 +458,8 @@
   <div class="settings-bar no-print">
     <div class="wrap settings-grid">
       <div>
-        <label>Ссылка на сайт (для QR-кода на всех макетах)</label>
-        <input type="text" id="cfgSiteUrl" value="https://soniiaaii.github.io/miel-and-bloom/" />
+        <label>Ссылка на сайт (для QR-кода и обложек)</label>
+        <input type="text" id="cfgSiteUrl" value="https://mielbloom.ru/" />
       </div>
       <div>
         <label>Ник в Telegram</label>
@@ -484,7 +480,7 @@
     <div class="tabs no-print">
       <button class="tab-btn active" data-tab="tabBrand" type="button">1. Логотип MM, Палитра и Лента</button>
       <button class="tab-btn" data-tab="tabWatermark" type="button">2. Водяной знак на фото и видео</button>
-      <button class="tab-btn" data-tab="tabSocial" type="button">3. Плашка-знакомство и Аватар (PNG)</button>
+      <button class="tab-btn" data-tab="tabSocial" type="button">3. Обложки ВК, Плашка и Аватар (PNG)</button>
       <button class="tab-btn" data-tab="tabPrint" type="button">4. Печать: Визитки, Открытки, Стикеры, Бирки</button>
     </div>
 
@@ -494,7 +490,6 @@
         <h2>Вензель «MM» с цветочками — основа бренда</h2>
         <p style="font-size:14px; color:var(--muted); margin-top:6px;">
           Две переплетенные буквы <strong>M</strong> (<em>Miel &amp; Bloom · Мастерская Маргариты</em>) в нежном цветочном обрамлении.
-          Нажми <strong>SVG</strong> — чтобы отдать в типографию для лент/пакетов/печати, или <strong>PNG</strong> — чтобы накладывать на картинки и сторис.
         </p>
 
         <div class="brand-grid">
@@ -535,7 +530,6 @@
 
       <div class="panel-card">
         <h2>Палитра «Спокойный дофамин»</h2>
-        <p style="font-size:14px; color:var(--muted);">Мягкие, умиротворяющие пастельные оттенки без кислотности — чтобы букеты выглядели дорого и нежно.</p>
         <div class="palette-row">
           <div class="swatch"><div class="swatch-color" style="background:#FBF8F3;"></div><div class="swatch-info"><strong>Молочный зефир</strong><span>#FBF8F3 · Фон</span></div></div>
           <div class="swatch"><div class="swatch-color" style="background:#F7E4E7;"></div><div class="swatch-info"><strong>Пудровый румянец</strong><span>#F7E4E7 · Воздух</span></div></div>
@@ -548,10 +542,7 @@
 
       <div class="panel-card">
         <h2>Макеты атласной ленты (ширина 25 мм) — можно скачать для заказа!</h2>
-        <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">
-          Готовый повторяющийся раппорт (250 × 25 мм) с вашим вензелем <strong>MM</strong> — скачивайте <strong>SVG</strong> для типографии/мастерской печати лент или <strong>PNG</strong> для превью!
-        </p>
-        <div class="packaging-preview">
+        <div class="packaging-preview" style="margin-top:14px;">
           <div class="ribbon-box">
             <div class="ribbon-strip" style="background:#6A826B; color:#FBF8F3;">
               <div id="ribbonSageLogo1" style="width:16mm; height:16mm;"></div>
@@ -592,7 +583,7 @@
       <div class="panel-card">
         <h2>Водяной знак для ВИДЕО (Reels / VK Клипы / Shorts)</h2>
         <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
-          Скачайте готовый прозрачный PNG и в программе <strong>CapCut / InShot</strong> добавьте как «Наложение» в угол видео на всю длину — никто не сможет выдать мамин ролик за свой!
+          Скачайте готовый прозрачный PNG и в программе <strong>CapCut / InShot</strong> добавьте как «Наложение» в угол видео на всю длину.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
           <button class="btn btn-dark" onclick="downloadVideoWatermark('#FFFFFF')" type="button">⬇ Скачать белый водяной знак PNG (для видео)</button>
@@ -601,7 +592,7 @@
       </div>
 
       <div class="panel-card">
-        <h2>Нанести авторский знак на ФОТО (прямо здесь за 5 секунд)</h2>
+        <h2>Нанести авторский знак на ФОТО</h2>
         <div class="wm-grid" style="margin-top:16px;">
           <div class="wm-controls">
             <div>
@@ -641,18 +632,46 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3 -->
+    <!-- ВКЛАДКА 3: ОБЛОЖКИ ВК, ПЛАШКА И АВАТАР -->
     <section id="tabSocial" class="tab-panel">
       <div class="panel-card">
-        <h2>Готовая графика для соцсетей, чатов и Яндекс Карт</h2>
-        <p style="font-size:14px; color:var(--muted); margin-bottom:20px;">
-          Данные и QR-код берутся из верхней панели настроек. Скачивается в идеальном качестве PNG.
+        <h2>Обложки для ВКонтакте (с возможностью вставить ваше фото букета!)</h2>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+          Загрузите сюда ваше любимое чистое фото (например, кашпо-домик или розы), чтобы оно сразу встало в арку обложек, — либо скачайте сразу с вензелем! Все ключевые элементы размещены в безопасных зонах (не обрежутся на телефонах и не закроются аватаркой).
         </p>
-        <div class="social-exports">
+        <div style="max-width:420px; margin-bottom:20px;">
+          <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:4px;">Загрузить фото букета для обложек ВК (по желанию)</label>
+          <input type="file" id="vkCoverPhotoInput" accept="image/*" />
+        </div>
+
+        <div style="margin-bottom:28px;">
+          <h3 style="margin-bottom:6px;">Обложка СООБЩЕСТВА ВК (1920 × 768 px)</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Настройки группы → Обложка сообщества</p>
+          <canvas id="vkGroupCoverCanvas" class="wide-canvas" width="1920" height="768"></canvas>
+          <button class="btn btn-dark" onclick="downloadCanvas('vkGroupCoverCanvas', 'vk-oblozhka-soobschestva.png')" type="button">⬇ Скачать обложку сообщества PNG (1920×768)</button>
+        </div>
+
+        <div style="margin-bottom:28px;">
+          <h3 style="margin-bottom:6px;">Обложка ЛИЧНОЙ СТРАНИЦЫ мамы ВК (1920 × 640 px)</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Слева внизу оставлено свободное место специально под круглую фотографию мамы</p>
+          <canvas id="vkPersonalCoverCanvas" class="wide-canvas" width="1920" height="640"></canvas>
+          <button class="btn btn-dark" onclick="downloadCanvas('vkPersonalCoverCanvas', 'vk-oblozhka-lichnaya.png')" type="button">⬇ Скачать обложку личной страницы PNG (1920×640)</button>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:6px;">Обложки для 4 кнопок меню сообщества ВК (376 × 256 px)</h3>
+          <p style="font-size:13px; color:var(--muted);">Вставь в раздел «Меню сообщества» под шапкой группы</p>
+          <div class="menu-grid" id="vkMenuGrid"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Ознакомительная плашка (пост-закреп) и Аватарка</h2>
+        <div class="social-exports" style="margin-top:16px;">
           <div>
             <h3 style="margin-bottom:10px;">Ознакомительная плашка (1080×1350)</h3>
             <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-              Для закрепленного поста в ВК, Telegram, статуса WhatsApp, Pinterest и чатов: что предлагаете, цены, доставка и QR на сайт.
+              Для закрепленного поста в ВК, Telegram, статуса WhatsApp, Pinterest и чатов.
             </p>
             <canvas id="introPosterCanvas" class="preview-canvas" width="1080" height="1350"></canvas>
             <div>
@@ -661,9 +680,9 @@
           </div>
 
           <div>
-            <h3 style="margin-bottom:10px;">Аватарка для профилей (1000×1000)</h3>
+            <h3 style="margin-bottom:10px;">Аватарка для сообщества / ТГ / WA (1000×1000)</h3>
             <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-              Идеально ложится в кружок аватарки ВК, Telegram, WhatsApp Business, Авито и Яндекс Карт / 2ГИС.
+              Для круглой аватарки группы ВК, канала Telegram, WhatsApp Business и 2ГИС.
             </p>
             <canvas id="avatarCanvas" class="preview-canvas" width="1000" height="1000" style="max-width:300px;"></canvas>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -892,7 +911,6 @@
       </svg>`;
     }
 
-    // Векторный раппорт ленты 250x25 мм (чистый SVG)
     function getRibbonSVG(bgColor, textColor, flowerColor) {
       const innerLogo = getMonogramSVG(textColor, flowerColor, "oval")
         .replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">', '')
@@ -1049,7 +1067,7 @@
     function makeQrSvg(text, sizeMm, color) {
       if (typeof qrcode === "undefined") return `<div style="font-size:7pt; color:#B96B74;">QR онлайн</div>`;
       const qr = qrcode(0, "M");
-      qr.addData(text || "https://soniiaaii.github.io/miel-and-bloom/");
+      qr.addData(text || "https://mielbloom.ru/");
       qr.make();
       const count = qr.getModuleCount();
       let paths = "";
@@ -1061,8 +1079,30 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${count} ${count}" style="width:${sizeMm}mm; height:${sizeMm}mm; display:block;">${paths}</svg>`;
     }
 
+    let vkCoverUserPhoto = null;
+    document.getElementById("vkCoverPhotoInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => { vkCoverUserPhoto = img; renderSocialGraphics(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function drawImageCover(ctx, img, x, y, w, h) {
+      const ir = img.width / img.height;
+      const br = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (ir > br) { sw = img.height * br; sx = (img.width - sw) / 2; }
+      else { sh = img.width / br; sy = (img.height - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
     function syncAllBrandData() {
-      const url = document.getElementById("cfgSiteUrl").value.trim() || "https://soniiaaii.github.io/miel-and-bloom/";
+      const url = document.getElementById("cfgSiteUrl").value.trim() || "https://mielbloom.ru/";
       const tg = document.getElementById("cfgTg").value.trim();
       const phone = document.getElementById("cfgPhone").value.trim();
       const city = document.getElementById("cfgCity").value.trim();
@@ -1097,9 +1137,7 @@
       ctx.fillStyle = color;
       for (let r = 0; r < count; r++) {
         for (let c = 0; c < count; c++) {
-          if (qr.isDark(r, c)) {
-            ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
-          }
+          if (qr.isDark(r, c)) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
         }
       }
     }
@@ -1107,19 +1145,184 @@
     async function renderSocialGraphics() {
       await (document.fonts ? document.fonts.ready : Promise.resolve());
       const url = document.getElementById("cfgSiteUrl").value.trim();
+      const cleanHost = url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
       const tg = document.getElementById("cfgTg").value.trim();
       const phone = document.getElementById("cfgPhone").value.trim();
       const city = document.getElementById("cfgCity").value.trim();
 
+      const sageLogo = await svgStringToImage(getMonogramSVG("#6A826B", "#D98E96", "oval"));
+      const whiteLogo = await svgStringToImage(getMonogramSVG("#FBF8F3", "#F7E4E7", "oval"));
+      const cocoaLogo = await svgStringToImage(getMonogramSVG("#362A26", "#B96B74", "oval"));
+
+      // --- 1. ОБЛОЖКА СООБЩЕСТВА ВК (1920 x 768) ---
+      const gc = document.getElementById("vkGroupCoverCanvas");
+      const gctx = gc.getContext("2d");
+      gctx.fillStyle = "#FBF8F3";
+      gctx.fillRect(0, 0, 1920, 768);
+
+      // Мягкая правая зона пудрового оттенка
+      gctx.fillStyle = "#F7E4E7";
+      gctx.beginPath();
+      gctx.roundRect(1080, -40, 920, 848, [420, 0, 0, 420]);
+      gctx.fill();
+
+      // Безопасная зона текста слева-по центру (от 270px от левого края, 155px сверху)
+      gctx.drawImage(sageLogo, 270, 175, 156, 156);
+      gctx.textAlign = "left";
+      gctx.fillStyle = "#362A26";
+      gctx.font = "600 72px 'Cormorant Garamond', Georgia, serif";
+      gctx.fillText("MIEL & BLOOM", 448, 252);
+      gctx.fillStyle = "#B96B74";
+      gctx.font = "400 50px 'Great Vibes', cursive";
+      gctx.fillText("Мастерская Маргариты", 452, 314);
+
+      gctx.fillStyle = "#362A26";
+      gctx.font = "500 38px 'Cormorant Garamond', Georgia, serif";
+      gctx.fillText("Мыльные и стабилизированные букеты, которые не вянут", 274, 396);
+
+      // 3 мини-плашки
+      const badges = ["От 350 ₽", "Упаковка и открытка в цене", "Стерлитамак и вся РФ"];
+      let bx = 274;
+      badges.forEach(b => {
+        gctx.font = "600 22px 'Manrope', sans-serif";
+        const tw = gctx.measureText(b).width + 44;
+        gctx.fillStyle = "#E3EBE3";
+        gctx.beginPath();
+        gctx.roundRect(bx, 434, tw, 48, 24);
+        gctx.fill();
+        gctx.fillStyle = "#362A26";
+        gctx.fillText(b, bx + 22, 466);
+        bx += tw + 14;
+      });
+
+      // Плашка домена
+      gctx.fillStyle = "#362A26";
+      gctx.beginPath();
+      gctx.roundRect(274, 520, 390, 56, 28);
+      gctx.fill();
+      gctx.fillStyle = "#FBF8F3";
+      gctx.font = "600 24px 'Manrope', sans-serif";
+      gctx.fillText("✦  " + cleanHost, 306, 556);
+
+      // Арка под фото букета (в безопасной зоне справа x: 1180..1580, y: 155..655)
+      gctx.save();
+      gctx.beginPath();
+      gctx.roundRect(1185, 152, 410, 500, [205, 205, 26, 26]);
+      gctx.clip();
+      if (vkCoverUserPhoto) {
+        drawImageCover(gctx, vkCoverUserPhoto, 1185, 152, 410, 500);
+      } else {
+        gctx.fillStyle = "#E3EBE3";
+        gctx.fillRect(1185, 152, 410, 500);
+        gctx.drawImage(sageLogo, 1270, 270, 240, 240);
+      }
+      gctx.restore();
+      gctx.strokeStyle = "#C69C5D";
+      gctx.lineWidth = 2.5;
+      gctx.beginPath();
+      gctx.roundRect(1185, 152, 410, 500, [205, 205, 26, 26]);
+      gctx.stroke();
+
+      // --- 2. ОБЛОЖКА ЛИЧНОЙ СТРАНИЦЫ ВК (1920 x 640) ---
+      // Левый нижний угол (0..440, 320..640) оставляем чистым под круглое фото мамы!
+      const plc = document.getElementById("vkPersonalCoverCanvas");
+      const plctx = plc.getContext("2d");
+      plctx.fillStyle = "#FBF8F3";
+      plctx.fillRect(0, 0, 1920, 640);
+
+      plctx.fillStyle = "#E3EBE3";
+      plctx.beginPath();
+      plctx.roundRect(0, 0, 1920, 640, 0);
+      plctx.fill();
+
+      // Мягкая центрально-правая волна
+      plctx.fillStyle = "#FBF8F3";
+      plctx.beginPath();
+      plctx.roundRect(350, 44, 1480, 552, [276, 40, 40, 276]);
+      plctx.fill();
+
+      plctx.drawImage(sageLogo, 470, 120, 136, 136);
+      plctx.textAlign = "left";
+      plctx.fillStyle = "#362A26";
+      plctx.font = "600 64px 'Cormorant Garamond', Georgia, serif";
+      plctx.fillText("MIEL & BLOOM", 626, 188);
+      plctx.fillStyle = "#B96B74";
+      plctx.font = "400 48px 'Great Vibes', cursive";
+      plctx.fillText("Цветы, которые остаются с вами", 628, 248);
+
+      plctx.fillStyle = "#6A826B";
+      plctx.font = "600 25px 'Manrope', sans-serif";
+      plctx.fillText("Создаю авторские букеты из мыла и стабилизированных цветов ♥", 480, 336);
+      plctx.fillStyle = "#362A26";
+      plctx.font = "600 24px 'Manrope', sans-serif";
+      plctx.fillText("Витрина в наличии: " + cleanHost + "  ·  Стерлитамак и вся РФ", 480, 386);
+
+      // Правая арка личной обложки
+      plctx.save();
+      plctx.beginPath();
+      plctx.roundRect(1370, 82, 340, 430, [170, 170, 22, 22]);
+      plctx.clip();
+      if (vkCoverUserPhoto) {
+        drawImageCover(plctx, vkCoverUserPhoto, 1370, 82, 340, 430);
+      } else {
+        plctx.fillStyle = "#F7E4E7";
+        plctx.fillRect(1370, 82, 340, 430);
+        plctx.drawImage(cocoaLogo, 1435, 195, 210, 210);
+      }
+      plctx.restore();
+      plctx.strokeStyle = "#C69C5D";
+      plctx.lineWidth = 2.2;
+      plctx.beginPath();
+      plctx.roundRect(1370, 82, 340, 430, [170, 170, 22, 22]);
+      plctx.stroke();
+
+      // --- 3. 4 КНОПКИ МЕНЮ СООБЩЕСТВА ВК (376 x 256) ---
+      const menuDefs = [
+        { title: "Каталог в наличии", sub: "выбрать букет", bg: "#F7E4E7", icon: "🌸", file: "vk-menu-1-catalog.png" },
+        { title: "Подобрать подарок", sub: "квиз за 30 сек", bg: "#E3EBE3", icon: "🎁", file: "vk-menu-2-quiz.png" },
+        { title: "Доставка и уход", sub: "Стерлитамак и РФ", bg: "#F3ECE3", icon: "✈️", file: "vk-menu-3-delivery.png" },
+        { title: "Написать мастеру", sub: "свой заказ", bg: "#EFEAF7", icon: "💌", file: "vk-menu-4-contact.png" }
+      ];
+      const menuGrid = document.getElementById("vkMenuGrid");
+      menuGrid.innerHTML = "";
+      menuDefs.forEach((m, idx) => {
+        const tile = document.createElement("div");
+        tile.className = "menu-tile";
+        const c = document.createElement("canvas");
+        c.width = 376; c.height = 256;
+        const mctx = c.getContext("2d");
+        mctx.fillStyle = m.bg;
+        mctx.fillRect(0, 0, 376, 256);
+        mctx.strokeStyle = "#D8CCC0";
+        mctx.lineWidth = 2;
+        mctx.strokeRect(12, 12, 352, 232);
+        mctx.textAlign = "center";
+        mctx.font = "44px sans-serif";
+        mctx.fillText(m.icon, 188, 102);
+        mctx.fillStyle = "#362A26";
+        mctx.font = "600 28px 'Cormorant Garamond', Georgia, serif";
+        mctx.fillText(m.title, 188, 154);
+        mctx.fillStyle = "#6A826B";
+        mctx.font = "700 14px 'Manrope', sans-serif";
+        mctx.fillText(m.sub.toUpperCase(), 188, 188);
+
+        const b = document.createElement("button");
+        b.className = "btn btn-soft";
+        b.type = "button";
+        b.textContent = "⬇ Скачать PNG";
+        b.onclick = () => triggerDownload(c.toDataURL("image/png"), m.file);
+        tile.appendChild(c);
+        tile.appendChild(b);
+        menuGrid.appendChild(tile);
+      });
+
+      // --- 4. Аватарка 1000x1000 ---
       const av = document.getElementById("avatarCanvas");
       const actx = av.getContext("2d");
       actx.clearRect(0, 0, 1000, 1000);
       actx.fillStyle = avatarTheme === "rose" ? "#F7E4E7" : "#6A826B";
       actx.fillRect(0, 0, 1000, 1000);
-      const avLogo = await svgStringToImage(avatarTheme === "rose"
-        ? getMonogramSVG("#362A26", "#B96B74", "oval")
-        : getMonogramSVG("#FBF8F3", "#F7E4E7", "oval"));
-      actx.drawImage(avLogo, 175, 110, 650, 650);
+      actx.drawImage(avatarTheme === "rose" ? cocoaLogo : whiteLogo, 175, 110, 650, 650);
       actx.fillStyle = avatarTheme === "rose" ? "#362A26" : "#FBF8F3";
       actx.textAlign = "center";
       actx.font = "600 56px 'Cormorant Garamond', Georgia, serif";
@@ -1127,6 +1330,7 @@
       actx.font = "600 24px 'Manrope', sans-serif";
       actx.fillText("МАСТЕРСКАЯ МАРГАРИТЫ", 500, 882);
 
+      // --- 5. Ознакомительная плашка бренда 1080x1350 ---
       const pc = document.getElementById("introPosterCanvas");
       const pctx = pc.getContext("2d");
       pctx.fillStyle = "#FBF8F3";
@@ -1145,8 +1349,7 @@
       pctx.roundRect(96, 92, 888, 1166, [444, 444, 30, 30]);
       pctx.fill();
 
-      const pLogo = await svgStringToImage(getMonogramSVG("#6A826B", "#D98E96", "oval"));
-      pctx.drawImage(pLogo, 405, 128, 270, 270);
+      pctx.drawImage(sageLogo, 405, 128, 270, 270);
 
       pctx.textAlign = "center";
       pctx.fillStyle = "#362A26";
