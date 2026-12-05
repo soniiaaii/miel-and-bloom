@@ -14,11 +14,11 @@ window.SITE_CONFIG = {
 
   // ВАЖНО: Замените на реальные данные маминой второй симки!
   // Формат WhatsApp: только цифры, начиная с 7 (без + и пробелов)
-  whatsappNumber: "79173677764",
+  whatsappNumber: "79177569074",
   // Юзернейм в Telegram БЕЗ символа @ (например: "miel_bloom_str")
   telegramUsername: "miel_bloom_str",
   // Ссылки на соцсети и Авито (если пока нет, оставьте пустые кавычки "")
-  vkUrl: "https://vk.com/",
+  vkUrl: "https://vk.com/mielbloom",
   avitoUrl: "https://avito.ru/user/d7383907e4a840795f4e33c43aa7e47e/profile",
   pinterestUrl: ""
 };
