@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
   // Ссылки на соцсети и Авито (если пока нет, оставьте пустые кавычки "")
   vkUrl: "https://vk.com/mielbloom",
   avitoUrl: "https://avito.ru/user/d7383907e4a840795f4e33c43aa7e47e/profile",
-  pinterestUrl: ""
+  pinterestUrl: "https://ru.pinterest.com/mielbloomstr/"
 };
 
 /**
